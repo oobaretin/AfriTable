@@ -26,6 +26,8 @@ export type FilteredRestaurantResult = {
 export type RestaurantFiltersApi = {
   filters: RestaurantFilterState;
   filteredResults: FilteredRestaurantResult[];
+  /** True while URL/filter state is updating (under ~400ms perceived response). */
+  isFilterPending: boolean;
   zipSearchActive: boolean;
   setCity: (city: string) => void;
   setCuisine: (cuisine: string) => void;
@@ -114,6 +116,7 @@ export function useRestaurantFilters(restaurants: CatalogListItem[]): Restaurant
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const [isFilterPending, startTransition] = React.useTransition();
 
   const filters = React.useMemo(
     () => parseRestaurantFiltersFromSearchParams(searchParams),
@@ -140,7 +143,9 @@ export function useRestaurantFilters(restaurants: CatalogListItem[]): Restaurant
 
       const params = buildRestaurantFilterSearchParams(next);
       const qs = params.toString();
-      router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+      startTransition(() => {
+        router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+      });
     },
     [filters, pathname, router],
   );
@@ -186,7 +191,9 @@ export function useRestaurantFilters(restaurants: CatalogListItem[]): Restaurant
   );
 
   const clearFilters = React.useCallback(() => {
-    router.replace(pathname, { scroll: false });
+    startTransition(() => {
+      router.replace(pathname, { scroll: false });
+    });
   }, [pathname, router]);
 
   const hasActiveFilters =
@@ -201,6 +208,7 @@ export function useRestaurantFilters(restaurants: CatalogListItem[]): Restaurant
   return {
     filters,
     filteredResults,
+    isFilterPending,
     zipSearchActive,
     setCity,
     setCuisine,

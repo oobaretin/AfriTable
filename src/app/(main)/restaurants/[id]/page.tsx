@@ -7,7 +7,9 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { DetailGallerySection } from "@/components/restaurant/DetailGallerySection";
 import { ImmersiveGallery } from "@/components/restaurant/ImmersiveGallery";
+import { RestaurantDetailTitle } from "@/components/restaurant/RestaurantDetailTitle";
 import { ChefsRecommendation } from "@/components/restaurant/ChefsRecommendation";
 import { FavoriteButton } from "@/components/restaurant/FavoriteButton";
 import { ReservationWidget } from "@/components/reservation/ReservationWidget";
@@ -23,7 +25,8 @@ import {
   resolveGuestSpecialty,
 } from "@/lib/catalog-trust";
 import { CatalogTrustBadge } from "@/components/restaurant/CatalogTrustBadge";
-import { RestaurantCard } from "@/components/restaurant/RestaurantCard";
+import { SimilarRestaurantsRow } from "@/components/restaurant/SimilarRestaurantsRow";
+import { restaurantCoverLayoutId } from "@/lib/motion/layout-id";
 import { ReviewsSection } from "@/components/restaurant/ReviewsSection";
 import { generateDefaultContent } from "@/lib/restaurant-content-helpers";
 import { formatTimeRange12h } from "@/lib/utils/time-format";
@@ -593,10 +596,13 @@ export default async function RestaurantProfilePage({ params }: { params: Promis
         <span className="font-medium">{restaurant.name}</span>
       </div>
 
-      {/* Immersive Image Gallery - Full Width */}
-      <div className="-mx-4 sm:-mx-6 mb-12">
-        <ImmersiveGallery images={galleryImages} restaurantName={restaurant.name} />
-      </div>
+      <DetailGallerySection>
+        <ImmersiveGallery
+          images={galleryImages}
+          restaurantName={restaurant.name}
+          coverLayoutId={restaurantCoverLayoutId(catalogSlug)}
+        />
+      </DetailGallerySection>
 
       {/* Main Layout - Single Grid for Proper Alignment */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-3 gap-16 pb-12">
@@ -605,7 +611,7 @@ export default async function RestaurantProfilePage({ params }: { params: Promis
           {/* Restaurant Header */}
           <div className="flex justify-between items-start mb-6">
             <div>
-              <h1 className="mb-2">{restaurant.name}</h1>
+              <RestaurantDetailTitle name={restaurant.name} catalogSlug={catalogSlug} />
               <div className="flex items-center gap-4 text-sm font-bold text-brand-bronze">
                 <span>{restaurant.cuisine_types?.[0] || "African"}</span>
                 <span className="h-1 w-1 rounded-full bg-slate-300"></span>
@@ -1034,38 +1040,7 @@ export default async function RestaurantProfilePage({ params }: { params: Promis
         </div>
       </div>
 
-      {/* You might also like - Full width, below main grid */}
-      <section className="mt-10 w-full overflow-hidden">
-        <div className="flex items-end justify-between gap-4 mb-6">
-          <div>
-            <h2 className="text-xl font-semibold tracking-tight">You might also like</h2>
-            <p className="mt-2 text-muted-foreground">Similar cuisine picks, curated for you.</p>
-          </div>
-          <Button asChild variant="outline" className="flex-shrink-0">
-            <Link href="/restaurants">Browse all</Link>
-          </Button>
-        </div>
-        <div className="relative w-full overflow-hidden">
-          <div className="flex gap-4 overflow-x-auto scroll-smooth pb-4 snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {(similar.length ? similar : []).map((r: any) => (
-              <div key={r.id} className="w-[280px] shrink-0 snap-start md:w-[300px]">
-                <RestaurantCard
-                  restaurant={r}
-                  href={`/restaurants/${encodeURIComponent(r.slug || r.id)}`}
-                />
-              </div>
-            ))}
-            {!similar.length ? (
-              <Card className="w-full shrink-0">
-                <CardHeader>
-                  <CardTitle className="text-base">More recommendations coming soon</CardTitle>
-                  <CardDescription>As we onboard more restaurants, we&apos;ll show great matches here.</CardDescription>
-                </CardHeader>
-              </Card>
-            ) : null}
-          </div>
-        </div>
-      </section>
+      <SimilarRestaurantsRow restaurants={similar} />
     </main>
   );
 }

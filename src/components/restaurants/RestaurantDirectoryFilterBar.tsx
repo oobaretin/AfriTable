@@ -1,7 +1,14 @@
 "use client";
 
 import * as React from "react";
-import { Search, X } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ChevronDown, Search, X } from "lucide-react";
+import { IconCrossfade } from "@/components/motion/IconCrossfade";
+import { PulseSuccess } from "@/components/motion/PulseSuccess";
+import { MOTION_MS } from "@/lib/motion/durations";
+import { usePrefersReducedMotion, transitionOrNone } from "@/lib/motion/reduced-motion";
+import { countAdvancedDirectoryFilters } from "@/lib/restaurant-filter-ui";
+import { cn } from "@/lib/utils";
 import { CategoryFilter } from "@/components/home/CategoryFilter";
 import { CityFilter } from "@/components/home/CityFilter";
 import { VibeFilter } from "@/components/home/VibeFilter";
@@ -29,7 +36,7 @@ function RestaurantNameSearch({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder="Search by restaurant name"
-        className="w-full rounded-lg border border-white/10 bg-white/5 py-3 pl-10 pr-4 text-sm text-white placeholder:text-white/40 focus:border-[#C69C2B]/50 focus:outline-none focus:ring-2 focus:ring-[#C69C2B]/20"
+        className="min-h-[var(--motion-touch-min)] w-full rounded-lg border border-white/10 bg-white/5 py-3 pl-10 pr-4 text-sm text-white placeholder:text-white/40 focus:border-[#C69C2B]/50 focus:outline-none focus:ring-2 focus:ring-[#C69C2B]/20"
         aria-label="Search restaurants by name"
       />
     </div>
@@ -49,6 +56,7 @@ function ActiveFilterSummary() {
     clearFilters,
     hasActiveFilters,
   } = useRestaurantFiltersContext();
+  const [pulse, setPulse] = React.useState(false);
 
   if (!hasActiveFilters) {
     return null;
@@ -85,27 +93,30 @@ function ActiveFilterSummary() {
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-2 border-t border-white/10 pt-3">
+    <PulseSuccess success={pulse} onPulsed={() => setPulse(false)} className="flex flex-wrap items-center gap-2 border-t border-white/10 pt-3">
       <span className="text-[10px] font-bold uppercase tracking-widest text-white/40">Active</span>
       {pills.map((pill) => (
         <button
           key={pill.label}
           type="button"
           onClick={pill.onClear}
-          className="inline-flex items-center gap-1.5 rounded-full border border-[#C69C2B]/40 bg-[#C69C2B]/10 px-3 py-1 text-xs font-semibold text-[#C69C2B] transition-colors hover:bg-[#C69C2B]/20"
+          className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-[#C69C2B]/40 bg-[#C69C2B]/10 px-3 py-1 text-xs font-semibold text-[#C69C2B] transition-colors hover:bg-[#C69C2B]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C69C2B]/40"
         >
           {pill.label}
-          <X className="h-3 w-3" />
+          <X className="h-3 w-3" aria-hidden />
         </button>
       ))}
       <button
         type="button"
-        onClick={clearFilters}
-        className="ml-auto text-xs font-semibold text-white/50 underline-offset-2 hover:text-white hover:underline"
+        onClick={() => {
+          clearFilters();
+          setPulse(true);
+        }}
+        className="ml-auto min-h-9 text-xs font-semibold text-white/50 underline-offset-2 hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30"
       >
         Clear all
       </button>
-    </div>
+    </PulseSuccess>
   );
 }
 
@@ -121,7 +132,11 @@ export function RestaurantDirectoryFilterBar() {
     setPrice,
     setSort,
     zipSearchActive,
+    isFilterPending,
   } = useRestaurantFiltersContext();
+  const reduced = usePrefersReducedMotion();
+  const advancedCount = countAdvancedDirectoryFilters(filters);
+  const [refineOpen, setRefineOpen] = React.useState(advancedCount > 0);
 
   const [nameQuery, setNameQuery] = React.useState(filters.q);
 
@@ -130,50 +145,102 @@ export function RestaurantDirectoryFilterBar() {
   }, [filters.q]);
 
   React.useEffect(() => {
+    if (advancedCount > 0) setRefineOpen(true);
+  }, [advancedCount]);
+
+  React.useEffect(() => {
     const handle = window.setTimeout(() => {
       if (nameQuery.trim() !== filters.q) {
         setQ(nameQuery);
       }
-    }, 350);
+    }, 300);
     return () => window.clearTimeout(handle);
   }, [nameQuery, filters.q, setQ]);
+
+  const refinePanelId = React.useId();
 
   return (
     <section className="sticky top-0 z-30 border-b border-white/10 bg-[#050A18]/95 backdrop-blur-md">
       <div className="mx-auto max-w-6xl space-y-4 px-6 py-4">
-        <div className="grid gap-3 md:grid-cols-2">
-          <RestaurantNameSearch value={nameQuery} onChange={setNameQuery} />
-          <ZipCodeSearch
-            zip={filters.zip}
-            radius={filters.radius}
-            onZipChange={setZip}
-            onRadiusChange={setRadius}
-            compact
-          />
+        <RestaurantNameSearch value={nameQuery} onChange={setNameQuery} />
+
+        <div className="min-w-0 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <CategoryFilter activeCategory={filters.cuisine} setActiveCategory={setCuisine} />
         </div>
 
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <div className="min-w-0 flex-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            <CategoryFilter activeCategory={filters.cuisine} setActiveCategory={setCuisine} />
-          </div>
-          <div className="flex-shrink-0">
-            <CityFilter activeCity={filters.city} setActiveCity={setCity} />
-          </div>
-        </div>
+        <button
+          type="button"
+          aria-expanded={refineOpen}
+          aria-controls={refinePanelId}
+          onClick={() => setRefineOpen((open) => !open)}
+          className={cn(
+            "flex min-h-[var(--motion-touch-min)] w-full items-center justify-between rounded-lg border border-white/10 bg-white/5 px-4 text-sm font-medium text-white/90",
+            "transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C69C2B]/40",
+            isFilterPending && "opacity-80",
+          )}
+        >
+          <span className="flex items-center gap-2">
+            Refine search
+            {advancedCount > 0 ? (
+              <span className="rounded-full bg-[#C69C2B]/20 px-2 py-0.5 text-xs font-semibold text-[#C69C2B]">
+                {advancedCount}
+              </span>
+            ) : null}
+          </span>
+          <IconCrossfade iconKey={refineOpen ? "open" : "closed"}>
+            <ChevronDown
+              className={cn("size-4 text-white/70 transition-transform", refineOpen && "rotate-180")}
+              aria-hidden
+            />
+          </IconCrossfade>
+        </button>
 
-        <div>
-          <p className="mb-2 text-[10px] font-bold uppercase tracking-widest text-white/40">Vibe</p>
-          <VibeFilter selectedVibe={filters.vibe} onVibeChange={setVibe} />
-        </div>
+        <AnimatePresence initial={false}>
+          {refineOpen && (
+            <motion.div
+              id={refinePanelId}
+              className="space-y-4 overflow-hidden"
+              initial={reduced ? false : { height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={reduced ? undefined : { height: 0, opacity: 0 }}
+              transition={transitionOrNone(
+                { duration: MOTION_MS.base / 1000, ease: [0.22, 1, 0.36, 1] },
+                reduced,
+              )}
+            >
+              <ZipCodeSearch
+                zip={filters.zip}
+                radius={filters.radius}
+                onZipChange={setZip}
+                onRadiusChange={setRadius}
+                compact
+              />
+              {filters.zip.length > 0 && filters.zip.length < 5 ? (
+                <p className="text-xs text-amber-400/90" role="status">
+                  Enter all 5 digits for nearby results.
+                </p>
+              ) : null}
 
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <PriceFilter activePrice={filters.price} setActivePrice={setPrice} />
-          <SortFilter
-            activeSort={filters.sort}
-            setActiveSort={setSort}
-            distanceAvailable={zipSearchActive}
-          />
-        </div>
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <CityFilter activeCity={filters.city} setActiveCity={setCity} />
+              </div>
+
+              <div>
+                <p className="mb-2 text-[10px] font-bold uppercase tracking-widest text-white/40">Vibe</p>
+                <VibeFilter selectedVibe={filters.vibe} onVibeChange={setVibe} />
+              </div>
+
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <PriceFilter activePrice={filters.price} setActivePrice={setPrice} />
+                <SortFilter
+                  activeSort={filters.sort}
+                  setActiveSort={setSort}
+                  distanceAvailable={zipSearchActive}
+                />
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         <ActiveFilterSummary />
       </div>

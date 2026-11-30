@@ -11,7 +11,12 @@ import { Separator } from "@/components/ui/separator";
 import { Switch } from "@/components/ui/switch";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Loader2 } from "lucide-react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { IconCrossfade } from "@/components/motion/IconCrossfade";
+import { PulseSuccess } from "@/components/motion/PulseSuccess";
+import { RevealMask } from "@/components/motion/RevealMask";
+import { StageFocus } from "@/components/motion/StageFocus";
 
 type Profile = {
   id: string;
@@ -67,6 +72,7 @@ export function ProfileClient() {
   const email = q.data?.email ?? null;
 
   const [saving, setSaving] = React.useState(false);
+  const [saveSuccess, setSaveSuccess] = React.useState(false);
   const [fullName, setFullName] = React.useState("");
   const [phone, setPhone] = React.useState("");
   const [city, setCity] = React.useState("");
@@ -119,6 +125,7 @@ export function ProfileClient() {
       });
       const data = await res.json().catch(() => null);
       if (!res.ok) throw new Error(data?.message || data?.error || "Save failed");
+      setSaveSuccess(true);
       toast.success("Profile updated");
       void q.refetch();
     } catch (e: any) {
@@ -134,16 +141,21 @@ export function ProfileClient() {
 
   return (
     <div className="mx-auto flex min-h-screen max-w-5xl flex-col gap-6 px-6 py-10 md:py-14">
-      <div className="flex items-end justify-between gap-4">
+      <RevealMask className="flex items-end justify-between gap-4">
         <div>
           <h1 className="text-3xl font-semibold tracking-tight">Profile</h1>
           <p className="text-muted-foreground">Account details and preferences.</p>
         </div>
-      </div>
+      </RevealMask>
 
       {q.isLoading ? (
-        <Skeleton className="h-40 w-full" />
+        <RevealMask className="grid gap-4">
+          <Skeleton className="h-40 w-full" />
+          <Skeleton className="h-56 w-full" />
+        </RevealMask>
       ) : (
+        <StageFocus className="grid gap-6">
+          <StageFocus.Item>
         <Card>
           <CardHeader className="md:flex-row md:items-center md:justify-between">
             <div className="flex items-center gap-3">
@@ -161,9 +173,27 @@ export function ProfileClient() {
                 </CardDescription>
               </div>
             </div>
-            <Button onClick={() => void save()} disabled={saving}>
-              {saving ? "Saving…" : "Save changes"}
-            </Button>
+            <PulseSuccess
+              success={saveSuccess}
+              onPulsed={() => setSaveSuccess(false)}
+            >
+              <Button
+                onClick={() => void save()}
+                disabled={saving}
+                className="min-h-[var(--motion-touch-min)]"
+              >
+                {saving ? (
+                  <span className="inline-flex items-center gap-2">
+                    <IconCrossfade iconKey="saving">
+                      <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+                    </IconCrossfade>
+                    Saving…
+                  </span>
+                ) : (
+                  "Save changes"
+                )}
+              </Button>
+            </PulseSuccess>
           </CardHeader>
           <CardContent className="grid gap-6">
             <div className="grid gap-4 md:grid-cols-2">
@@ -206,7 +236,7 @@ export function ProfileClient() {
                     <button
                       key={c}
                       type="button"
-                      className={`rounded-full border px-3 py-1 text-sm ${favCuisines.includes(c) ? "bg-primary text-primary-foreground" : "bg-background"}`}
+                      className={`min-h-[var(--motion-touch-min)] rounded-full border px-3 py-1 text-sm ${favCuisines.includes(c) ? "bg-primary text-primary-foreground" : "bg-background"}`}
                       onClick={() => toggle(favCuisines, c, setFavCuisines)}
                     >
                       {c}
@@ -221,7 +251,7 @@ export function ProfileClient() {
                     <button
                       key={d}
                       type="button"
-                      className={`rounded-full border px-3 py-1 text-sm ${dietary.includes(d) ? "bg-primary text-primary-foreground" : "bg-background"}`}
+                      className={`min-h-[var(--motion-touch-min)] rounded-full border px-3 py-1 text-sm ${dietary.includes(d) ? "bg-primary text-primary-foreground" : "bg-background"}`}
                       onClick={() => toggle(dietary, d, setDietary)}
                     >
                       {d}
@@ -307,7 +337,25 @@ export function ProfileClient() {
             </div>
           </CardContent>
         </Card>
+          </StageFocus.Item>
+        </StageFocus>
       )}
+
+      {q.isError ? (
+        <RevealMask>
+          <Card className="border-destructive/50">
+            <CardHeader>
+              <CardTitle className="text-base">Couldn&apos;t load profile</CardTitle>
+              <CardDescription>{String((q.error as Error)?.message ?? "Try again later.")}</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Button variant="outline" className="min-h-[var(--motion-touch-min)]" onClick={() => void q.refetch()}>
+                Retry
+              </Button>
+            </CardContent>
+          </Card>
+        </RevealMask>
+      ) : null}
     </div>
   );
 }

@@ -13,8 +13,13 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import { Loader2 } from "lucide-react";
 import { GoogleAuthButton } from "@/components/auth/GoogleAuthButton";
 import { AuthErrorBanner } from "@/components/auth/AuthErrorBanner";
+import { AuthFormShell } from "@/components/auth/AuthFormShell";
+import { AuthSessionPlaceholder } from "@/components/auth/AuthSessionPlaceholder";
+import { IconCrossfade } from "@/components/motion/IconCrossfade";
+import { PulseSuccess } from "@/components/motion/PulseSuccess";
 import { sanitizeRedirectPath } from "@/lib/auth/config";
 
 async function fetchLoginDestination(redirectTo: string): Promise<string> {
@@ -49,6 +54,7 @@ function LoginForm() {
 
   const [formError, setFormError] = React.useState<string | null>(null);
   const [isSubmitting, startTransition] = React.useTransition();
+  const [signInSuccess, setSignInSuccess] = React.useState(false);
   const [authState, setAuthState] = React.useState<"checking" | "guest" | "redirecting">("checking");
 
   React.useEffect(() => {
@@ -78,6 +84,7 @@ function LoginForm() {
       setFormError(error.message);
       return;
     }
+    setSignInSuccess(true);
     setAuthState("redirecting");
     const destination = await fetchLoginDestination(redirectTo);
     router.replace(destination);
@@ -86,18 +93,12 @@ function LoginForm() {
 
   if (authState !== "guest") {
     return (
-      <div className="mx-auto flex min-h-screen max-w-md items-center px-6 py-16">
-        <Card className="w-full">
-          <CardContent className="py-10 text-center text-sm text-muted-foreground">
-            {authState === "redirecting" ? "Taking you to your account…" : "Loading…"}
-          </CardContent>
-        </Card>
-      </div>
+      <AuthSessionPlaceholder mode={authState === "redirecting" ? "redirecting" : "loading"} />
     );
   }
 
   return (
-    <div className="mx-auto flex min-h-screen max-w-md items-center px-6 py-16">
+    <AuthFormShell>
       <Card className="w-full">
         <CardHeader>
           <CardTitle>Log in</CardTitle>
@@ -154,9 +155,28 @@ function LoginForm() {
                 )}
               />
 
-              <Button type="submit" disabled={isSubmitting}>
-                {isSubmitting ? "Signing in…" : "Sign in"}
-              </Button>
+              <PulseSuccess
+                success={signInSuccess}
+                onPulsed={() => setSignInSuccess(false)}
+                className="w-full"
+              >
+                <Button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="min-h-[var(--motion-touch-min)] w-full"
+                >
+                  {isSubmitting ? (
+                    <span className="inline-flex items-center gap-2">
+                      <IconCrossfade iconKey="loading">
+                        <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+                      </IconCrossfade>
+                      Signing in…
+                    </span>
+                  ) : (
+                    "Sign in"
+                  )}
+                </Button>
+              </PulseSuccess>
             </form>
           </Form>
 
@@ -168,7 +188,7 @@ function LoginForm() {
           </p>
         </CardContent>
       </Card>
-    </div>
+    </AuthFormShell>
   );
 }
 

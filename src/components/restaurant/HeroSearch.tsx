@@ -3,6 +3,8 @@
 import * as React from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
+import { Loader2 } from "lucide-react";
 import { filterCitySuggestions } from "@/lib/hero-city";
 import {
   buildRestaurantsDirectoryHref,
@@ -10,6 +12,12 @@ import {
 } from "@/lib/restaurant-filter-url";
 import { useHeroSearchCity } from "@/components/restaurant/HeroSearchCityContext";
 import { HERO_CUISINE_LABELS } from "@/lib/hero-cuisines";
+import { IconCrossfade } from "@/components/motion/IconCrossfade";
+import { PulseSuccess } from "@/components/motion/PulseSuccess";
+import { StageFocus } from "@/components/motion/StageFocus";
+import { MOTION_MS } from "@/lib/motion/durations";
+import { usePrefersReducedMotion, transitionOrNone } from "@/lib/motion/reduced-motion";
+import { cn } from "@/lib/utils";
 
 const CUISINES = [...HERO_CUISINE_LABELS];
 const TYPING_SPEED = 100;
@@ -25,14 +33,17 @@ type HeroSearchProps = {
 export function HeroSearch({ sectionId, variant = "full" }: HeroSearchProps = {}) {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const reduced = usePrefersReducedMotion();
   const sharedCity = useHeroSearchCity();
   const instanceId = React.useId();
   const sectionIdValue = sectionId ?? `${instanceId}-hero-search`;
   const cityInputId = `${instanceId}-hero-city-search`;
 
   const [index, setIndex] = React.useState(0);
-  const [displayText, setDisplayText] = React.useState("");
+  const [displayText, setDisplayText] = React.useState(reduced ? HERO_CUISINE_LABELS[0] : "");
   const [isDeleting, setIsDeleting] = React.useState(false);
+  const [actionPulse, setActionPulse] = React.useState(false);
+  const [isPending, startTransition] = React.useTransition();
   const [localCity, setLocalCity] = React.useState(searchParams.get("city") || "");
   const city = sharedCity?.city ?? localCity;
   const setCity = sharedCity?.setCity ?? setLocalCity;
@@ -69,6 +80,11 @@ export function HeroSearch({ sectionId, variant = "full" }: HeroSearchProps = {}
   }, []);
 
   React.useEffect(() => {
+    if (reduced) {
+      setDisplayText(CUISINES[index] ?? CUISINES[0]);
+      return;
+    }
+
     const currentWord = CUISINES[index];
 
     const handleType = () => {
@@ -88,31 +104,37 @@ export function HeroSearch({ sectionId, variant = "full" }: HeroSearchProps = {}
 
     const timer = setTimeout(handleType, isDeleting ? 50 : TYPING_SPEED);
     return () => clearTimeout(timer);
-  }, [displayText, isDeleting, index]);
+  }, [displayText, isDeleting, index, reduced]);
 
   function handleSearch(cityOverride?: string) {
+    if (isPending) return;
     const raw = (cityOverride ?? city).trim();
     const partial = filtersFromHeroSearchInput(raw);
+    setActionPulse(true);
 
-    if (partial.city) {
-      setCity(partial.city);
-      router.push(buildRestaurantsDirectoryHref(partial));
-      return;
-    }
-
-    if (partial.q) {
-      router.push(buildRestaurantsDirectoryHref(partial));
-      return;
-    }
-
-    if (typeof window !== "undefined" && window.location.pathname === "/") {
-      const restaurantsSection = document.getElementById("restaurants-section");
-      if (restaurantsSection) {
-        restaurantsSection.scrollIntoView({ behavior: "smooth" });
+    const run = () => {
+      if (partial.city) {
+        setCity(partial.city);
+        router.push(buildRestaurantsDirectoryHref(partial));
         return;
       }
-    }
-    router.push(buildRestaurantsDirectoryHref());
+
+      if (partial.q) {
+        router.push(buildRestaurantsDirectoryHref(partial));
+        return;
+      }
+
+      if (typeof window !== "undefined" && window.location.pathname === "/") {
+        const restaurantsSection = document.getElementById("restaurants-section");
+        if (restaurantsSection) {
+          restaurantsSection.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+          return;
+        }
+      }
+      router.push(buildRestaurantsDirectoryHref());
+    };
+
+    startTransition(run);
   }
 
   function onEnterKey() {
@@ -135,7 +157,7 @@ export function HeroSearch({ sectionId, variant = "full" }: HeroSearchProps = {}
   const pillTheme = variant === "full" ? "dark" : "light";
 
   const searchPill = (
-    <div className="relative w-full">
+    <PulseSuccess success={actionPulse} onPulsed={() => setActionPulse(false)} className="relative w-full">
       <div
         className={
           pillTheme === "dark"
@@ -175,54 +197,76 @@ export function HeroSearch({ sectionId, variant = "full" }: HeroSearchProps = {}
             }}
             className={
               pillTheme === "dark"
-                ? "w-full py-2.5 bg-transparent outline-none text-slate-800 placeholder:text-slate-300"
-                : "w-full min-w-0 py-2 md:py-2.5 bg-transparent outline-none text-slate-800 placeholder:text-slate-400"
+                ? "min-h-[var(--motion-touch-min)] w-full rounded-md bg-transparent py-2.5 outline-none text-slate-800 placeholder:text-slate-300 focus-visible:ring-2 focus-visible:ring-brand-mutedRed/30"
+                : "min-h-[var(--motion-touch-min)] w-full min-w-0 rounded-md bg-transparent py-2 md:py-2.5 outline-none text-slate-800 placeholder:text-slate-400 focus-visible:ring-2 focus-visible:ring-brand-mutedRed/30"
             }
             aria-label="Search by city or restaurant name"
+            disabled={isPending}
           />
         </div>
         <button
           type="button"
           onClick={() => handleSearch()}
-          className={
+          disabled={isPending}
+          className={cn(
+            "btn flex min-h-[var(--motion-touch-min)] items-center justify-center gap-2 rounded-full bg-[#111] text-white",
+            "transition-all hover:bg-[#A33B32] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-mutedRed/50",
             pillTheme === "dark"
-              ? "btn bg-[#111] text-white px-6 py-3 rounded-full hover:bg-[#A33B32] transition-all pointer-events-auto cursor-pointer relative z-30"
-              : "btn bg-[#111] text-white px-4 md:px-6 py-2.5 md:py-3 rounded-full shrink-0 hover:bg-[#A33B32] transition-all pointer-events-auto cursor-pointer"
-          }
+              ? "relative z-30 cursor-pointer px-6 py-3 pointer-events-auto"
+              : "shrink-0 cursor-pointer px-4 py-2.5 md:px-6 md:py-3 pointer-events-auto",
+          )}
           aria-label="Find restaurants for the location or name you entered"
         >
-          Find table
+          {isPending ? (
+            <IconCrossfade iconKey="loading">
+              <Loader2 className="size-4 animate-spin" aria-hidden />
+            </IconCrossfade>
+          ) : null}
+          <span>Find table</span>
         </button>
       </div>
-      {showSuggestions && suggestions.length > 0 && (
-        <div
-          ref={suggestionsRef}
-          className={
-            pillTheme === "dark"
-              ? "absolute top-full mt-2 w-full bg-[#0A1120] border border-white/10 rounded-2xl shadow-2xl overflow-hidden z-50"
-              : "absolute top-full mt-2 w-full bg-white border border-slate-200 rounded-xl shadow-lg overflow-hidden z-50"
-          }
-        >
-          {suggestions.map((suggestion, idx) => (
-            <button
-              key={idx}
-              type="button"
-              onClick={() => onSuggestionClick(suggestion)}
-              className={
-                pillTheme === "dark"
-                  ? "w-full px-6 py-4 text-left text-white hover:bg-[#C69C2B]/10 hover:text-[#C69C2B] transition-colors border-b border-white/5 last:border-b-0 pointer-events-auto cursor-pointer relative z-50"
-                  : "w-full px-4 py-3 text-left text-slate-800 hover:bg-slate-100 transition-colors border-b border-slate-100 last:border-b-0"
-              }
-            >
-              <div className="flex items-center gap-3">
-                <span className="text-[#A33B32] text-sm">📍</span>
-                <span className="text-sm">{suggestion}</span>
-              </div>
-            </button>
-          ))}
-        </div>
-      )}
-    </div>
+      <AnimatePresence>
+        {showSuggestions && suggestions.length > 0 && (
+          <motion.div
+            ref={suggestionsRef}
+            className={
+              pillTheme === "dark"
+                ? "absolute top-full z-50 mt-2 w-full overflow-hidden rounded-2xl border border-white/10 bg-[#0A1120] shadow-2xl"
+                : "absolute top-full z-50 mt-2 w-full overflow-hidden rounded-xl border border-slate-200 bg-white shadow-lg"
+            }
+            initial={reduced ? false : { opacity: 0, clipPath: "inset(0 0 100% 0 0)" }}
+            animate={{ opacity: 1, clipPath: "inset(0 0 0 0 0)" }}
+            exit={reduced ? undefined : { opacity: 0, clipPath: "inset(0 0 100% 0 0)" }}
+            transition={transitionOrNone(
+              { duration: MOTION_MS.fast / 1000, ease: [0.22, 1, 0.36, 1] },
+              reduced,
+            )}
+          >
+            <StageFocus>
+              {suggestions.map((suggestion) => (
+                <StageFocus.Item key={suggestion}>
+                  <button
+                    type="button"
+                    onClick={() => onSuggestionClick(suggestion)}
+                    disabled={isPending}
+                    className={
+                      pillTheme === "dark"
+                        ? "flex min-h-[var(--motion-touch-min)] w-full items-center border-b border-white/5 px-6 py-4 text-left text-white transition-colors last:border-b-0 hover:bg-[#C69C2B]/10 hover:text-[#C69C2B] focus-visible:bg-[#C69C2B]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C69C2B]/40"
+                        : "flex min-h-[var(--motion-touch-min)] w-full items-center border-b border-slate-100 px-4 py-3 text-left text-slate-800 transition-colors last:border-b-0 hover:bg-slate-100 focus-visible:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-mutedRed/30"
+                    }
+                  >
+                    <div className="flex items-center gap-3">
+                      <span className="text-sm text-[#A33B32]">📍</span>
+                      <span className="text-sm">{suggestion}</span>
+                    </div>
+                  </button>
+                </StageFocus.Item>
+              ))}
+            </StageFocus>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </PulseSuccess>
   );
 
   if (variant === "sticky") {
@@ -264,43 +308,51 @@ export function HeroSearch({ sectionId, variant = "full" }: HeroSearchProps = {}
         />
       </div>
 
-      <p className="eyebrow relative z-10 mb-6 text-center text-white/40">AfriTable</p>
+      <StageFocus className="relative z-10 flex w-full max-w-7xl flex-col items-center">
+        <StageFocus.Item>
+          <p className="eyebrow mb-6 text-center text-white/40">AfriTable</p>
+        </StageFocus.Item>
 
-      <div className="relative z-10 flex items-center justify-center w-full max-w-7xl">
-        <div className="flex-1 text-right pr-6 md:pr-10">
-          <h2>
-            {displayText}
-            <span className="animate-pulse border-r-2 md:border-r-4 border-[#C69C2B] ml-1 md:ml-2 inline-block h-[0.8em]" />
-          </h2>
-        </div>
-        <div className="w-2 md:w-3 h-[12vw] md:h-[10vw] bg-[#A33B32] shadow-[0_0_30px_rgba(163,59,50,0.4)] rounded-full" />
-        <div className="flex-1 text-left pl-6 md:pl-10">
-          <h1>
-            Find a <br />
-            <em>table</em>
-          </h1>
-        </div>
-      </div>
+        <StageFocus.Item className="flex w-full items-center justify-center">
+          <div className="flex flex-1 justify-end pr-6 md:pr-10">
+            <h2>
+              {displayText}
+              {!reduced ? (
+                <span className="ml-1 inline-block h-[0.8em] animate-pulse border-r-2 border-[#C69C2B] md:ml-2 md:border-r-4" />
+              ) : null}
+            </h2>
+          </div>
+          <div className="h-[12vw] w-2 rounded-full bg-[#A33B32] shadow-[0_0_30px_rgba(163,59,50,0.4)] md:h-[10vw] md:w-3" />
+          <div className="flex flex-1 pl-6 md:pl-10">
+            <h1>
+              Find a <br />
+              <em>table</em>
+            </h1>
+          </div>
+        </StageFocus.Item>
 
-      <p className="lede relative z-10 mt-6 mx-auto text-center">
-        Sit-down African &amp; Caribbean dining — book online, request a table, or call.
-      </p>
+        <StageFocus.Item>
+          <p className="lede mx-auto mt-6 text-center">
+            Sit-down African &amp; Caribbean dining — book online, request a table, or call.
+          </p>
+        </StageFocus.Item>
 
-      <div className="relative z-10 mt-10 w-full max-w-lg">
-        {searchPill}
-        <div className="relative z-10 mt-6 flex flex-col items-center justify-center gap-2 text-center sm:flex-row sm:gap-4">
-          <Link
-            href={buildRestaurantsDirectoryHref()}
-            className="text-white/90 underline-offset-4 transition-colors hover:text-white hover:underline"
-          >
-            Browse all restaurants
-          </Link>
-          <span className="hidden text-white/35 sm:inline" aria-hidden="true">
-            ·
-          </span>
-          <span className="metadata text-white/55">Vetted dine-in only.</span>
-        </div>
-      </div>
+        <StageFocus.Item className="mt-10 w-full max-w-lg">
+          {searchPill}
+          <div className="mt-6 flex flex-col items-center justify-center gap-2 text-center sm:flex-row sm:gap-4">
+            <Link
+              href={buildRestaurantsDirectoryHref()}
+              className="inline-flex min-h-[var(--motion-touch-min)] items-center text-white/90 underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+            >
+              Browse all restaurants
+            </Link>
+            <span className="hidden text-white/35 sm:inline" aria-hidden="true">
+              ·
+            </span>
+            <span className="metadata text-white/55">Vetted dine-in only.</span>
+          </div>
+        </StageFocus.Item>
+      </StageFocus>
     </section>
   );
 }

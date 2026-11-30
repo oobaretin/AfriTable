@@ -22,6 +22,9 @@ import {
 } from "@/lib/catalog-trust";
 import { useBookingDrawer } from "@/contexts/BookingDrawerContext";
 import { formatRestaurantAddress } from "@/lib/booking-drawer-types";
+import { motion } from "framer-motion";
+import { restaurantCoverLayoutId, restaurantTitleLayoutId } from "@/lib/motion/layout-id";
+import { usePrefersReducedMotion } from "@/lib/motion/reduced-motion";
 
 export type RestaurantRow = Database["public"]["Tables"]["restaurants"]["Row"] & {
   // optional denormalized fields for UI
@@ -66,6 +69,7 @@ export function RestaurantCard({
   index = 0,
   isFeatured = false,
   bookingAction = DEFAULT_CATALOG_BOOKING_ACTION,
+  morphCover = true,
 }: {
   restaurant: RestaurantCardRestaurant;
   href?: string;
@@ -74,8 +78,16 @@ export function RestaurantCard({
   index?: number;
   isFeatured?: boolean;
   bookingAction?: BookingAction;
+  /** Shared layoutId with detail gallery hero (card → detail morph). */
+  morphCover?: boolean;
 }) {
   const { openDrawer } = useBookingDrawer();
+  const reduced = usePrefersReducedMotion();
+  const cardSlug = restaurant.slug || restaurant.id;
+  const coverLayoutId =
+    morphCover && !reduced ? restaurantCoverLayoutId(String(cardSlug)) : undefined;
+  const titleLayoutId =
+    morphCover && !reduced ? restaurantTitleLayoutId(String(cardSlug)) : undefined;
   const trust = evaluateCatalogTrust({
     phone: restaurant.phone,
     website: restaurant.website,
@@ -216,15 +228,28 @@ export function RestaurantCard({
         href={safeHref}
         className="block relative z-10 pointer-events-auto touch-manipulation"
       >
-        <div className="relative w-full overflow-hidden aspect-[4/3] bg-white/5">
-          <RestaurantCoverImage
-            src={imgSrc}
-            fallbacks={imageFallbacks}
-            alt={restaurant.name}
-            className="object-cover transition-transform duration-500 group-hover:scale-110"
-            priority={shouldPriorityLoad}
-            loading={shouldPriorityLoad ? undefined : "lazy"}
-          />
+        <div className="relative aspect-[4/3] w-full overflow-hidden bg-white/5">
+          {coverLayoutId ? (
+            <motion.div layoutId={coverLayoutId} className="absolute inset-0 overflow-hidden rounded-none">
+              <RestaurantCoverImage
+                src={imgSrc}
+                fallbacks={imageFallbacks}
+                alt={restaurant.name}
+                className="object-cover transition-transform duration-500 group-hover:scale-110"
+                priority={shouldPriorityLoad}
+                loading={shouldPriorityLoad ? undefined : "lazy"}
+              />
+            </motion.div>
+          ) : (
+            <RestaurantCoverImage
+              src={imgSrc}
+              fallbacks={imageFallbacks}
+              alt={restaurant.name}
+              className="object-cover transition-transform duration-500 group-hover:scale-110"
+              priority={shouldPriorityLoad}
+              loading={shouldPriorityLoad ? undefined : "lazy"}
+            />
+          )}
           {/* Gold Star for Featured */}
           {isFeatured && (
             <div className="absolute top-4 left-4 z-10">
@@ -249,7 +274,15 @@ export function RestaurantCard({
         {/* Content */}
         <div className="p-5">
           <div className="mb-2 flex items-center justify-between">
-            <h3 className="truncate">{restaurant.name}</h3>
+            <h3 className="truncate">
+              {titleLayoutId ? (
+                <motion.span layoutId={titleLayoutId} className="block truncate">
+                  {restaurant.name}
+                </motion.span>
+              ) : (
+                restaurant.name
+              )}
+            </h3>
             {rating !== null && (
               <div className="flex items-center gap-1 text-brand-gold">
                 <span className="rating-num text-sm">{rating.toFixed(1)}</span>

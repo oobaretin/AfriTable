@@ -16,6 +16,9 @@ import { Separator } from "@/components/ui/separator";
 import { Input } from "@/components/ui/input";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { buildCalendarLinks, buildICS } from "@/lib/email/calendar";
+import { RevealMask } from "@/components/motion/RevealMask";
+import { StageFocus } from "@/components/motion/StageFocus";
+import { ReservationsListSkeleton } from "@/components/reservation/ReservationsListSkeleton";
 
 type ReservationRow = {
   id: string;
@@ -80,15 +83,15 @@ export function MyReservationsClient() {
 
   return (
     <div className="mx-auto flex min-h-screen max-w-6xl flex-col gap-6 px-6 py-10 md:py-14">
-      <div className="flex items-end justify-between gap-4">
+      <RevealMask className="flex items-end justify-between gap-4">
         <div>
           <h1 className="text-3xl font-semibold tracking-tight">My Reservations</h1>
           <p className="text-muted-foreground">Manage upcoming bookings, reviews, and cancellations.</p>
         </div>
-        <Button asChild variant="outline">
+        <Button asChild variant="outline" className="min-h-[var(--motion-touch-min)]">
           <Link href="/restaurants">Browse restaurants</Link>
         </Button>
-      </div>
+      </RevealMask>
 
       <Tabs defaultValue="upcoming">
         <TabsList>
@@ -127,42 +130,39 @@ export function MyReservationsClient() {
     isCancelled?: boolean;
   }) {
     if (params.loading) {
-      return (
-        <Card>
-          <CardHeader>
-            <CardTitle>Loading…</CardTitle>
-          </CardHeader>
-        </Card>
-      );
+      return <ReservationsListSkeleton />;
     }
 
     if (!params.rows.length) {
       return (
-        <Card>
-          <CardHeader>
-            <CardTitle>{params.emptyLabel}</CardTitle>
-            <CardDescription>Ready to discover your next favorite spot?</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Button asChild>
-              <Link href="/restaurants">Browse Restaurants</Link>
-            </Button>
-          </CardContent>
-        </Card>
+        <RevealMask>
+          <Card>
+            <CardHeader>
+              <CardTitle>{params.emptyLabel}</CardTitle>
+              <CardDescription>Ready to discover your next favorite spot?</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Button asChild className="min-h-[var(--motion-touch-min)]">
+                <Link href="/restaurants">Browse Restaurants</Link>
+              </Button>
+            </CardContent>
+          </Card>
+        </RevealMask>
       );
     }
 
     return (
-      <div className="grid gap-4">
+      <StageFocus className="grid gap-4">
         {params.rows.map((r) => (
-          <ReservationCard
-            key={r.id}
-            reservation={r}
-            variant={params.isCancelled ? "cancelled" : params.isPast ? "past" : "upcoming"}
-            onChanged={() => void q.refetch()}
-          />
+          <StageFocus.Item key={r.id}>
+            <ReservationCard
+              reservation={r}
+              variant={params.isCancelled ? "cancelled" : params.isPast ? "past" : "upcoming"}
+              onChanged={() => void q.refetch()}
+            />
+          </StageFocus.Item>
         ))}
-      </div>
+      </StageFocus>
     );
   }
 }

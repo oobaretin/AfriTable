@@ -1,19 +1,27 @@
 "use client";
 
 import * as React from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { RestaurantCoverImage } from "@/components/restaurant/RestaurantCoverImage";
 import { galleryCoverFallbacks, rankRestaurantImages } from "@/lib/restaurant-image";
 import { cn } from "@/lib/utils";
+import { IconCrossfade } from "@/components/motion/IconCrossfade";
+import { usePrefersReducedMotion, transitionOrNone } from "@/lib/motion/reduced-motion";
+import { MOTION_MS } from "@/lib/motion/durations";
 
 type ImmersiveGalleryProps = {
   images: string[];
   restaurantName: string;
+  /** Matches `RestaurantCard` cover `layoutId` for card → detail morph. */
+  coverLayoutId?: string;
 };
 
-export function ImmersiveGallery({ images, restaurantName }: ImmersiveGalleryProps) {
+export function ImmersiveGallery({ images, restaurantName, coverLayoutId }: ImmersiveGalleryProps) {
+  const reduced = usePrefersReducedMotion();
+  const heroLayoutId = coverLayoutId && !reduced ? coverLayoutId : undefined;
   const [lightboxOpen, setLightboxOpen] = React.useState(false);
   const [activeIndex, setActiveIndex] = React.useState(0);
 
@@ -74,14 +82,27 @@ export function ImmersiveGallery({ images, restaurantName }: ImmersiveGalleryPro
           onClick={() => openLightbox(0)}
           aria-label={`View photo 1 of ${safeImages.length}`}
         >
-          <div className="relative w-full h-full">
-            <RestaurantCoverImage
-              src={mainImage}
-              fallbacks={galleryCoverFallbacks(safeImages, 0)}
-              alt={`${restaurantName} - Main`}
-              className="object-cover transition-transform duration-700 group-hover:scale-105"
-              sizes="(max-width: 768px) 100vw, 50vw"
-            />
+          <div className="relative h-full w-full">
+            {heroLayoutId ? (
+              <motion.div layoutId={heroLayoutId} className="absolute inset-0 overflow-hidden">
+                <RestaurantCoverImage
+                  src={mainImage}
+                  fallbacks={galleryCoverFallbacks(safeImages, 0)}
+                  alt={`${restaurantName} - Main`}
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  priority
+                />
+              </motion.div>
+            ) : (
+              <RestaurantCoverImage
+                src={mainImage}
+                fallbacks={galleryCoverFallbacks(safeImages, 0)}
+                alt={`${restaurantName} - Main`}
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
+                sizes="(max-width: 768px) 100vw, 50vw"
+              />
+            )}
             {safeImages.length > 1 && (
               <span className="absolute bottom-4 right-4 rounded-full bg-black/60 px-3 py-1 text-xs font-semibold text-white backdrop-blur-sm">
                 View all {safeImages.length} photos
@@ -156,14 +177,28 @@ export function ImmersiveGallery({ images, restaurantName }: ImmersiveGalleryPro
               <X className="h-5 w-5" />
             </button>
             <div className="relative aspect-[16/10] w-full">
-              <RestaurantCoverImage
-                src={safeImages[activeIndex]}
-                fallbacks={galleryCoverFallbacks(safeImages, activeIndex)}
-                alt={`${restaurantName} photo ${activeIndex + 1}`}
-                className="object-contain"
-                sizes="100vw"
-                priority
-              />
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={activeIndex}
+                  className="absolute inset-0"
+                  initial={reduced ? false : { opacity: 0, scale: 1.02 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={reduced ? undefined : { opacity: 0, scale: 0.98 }}
+                  transition={transitionOrNone(
+                    { duration: MOTION_MS.base / 1000, ease: [0.22, 1, 0.36, 1] },
+                    reduced,
+                  )}
+                >
+                  <RestaurantCoverImage
+                    src={safeImages[activeIndex]}
+                    fallbacks={galleryCoverFallbacks(safeImages, activeIndex)}
+                    alt={`${restaurantName} photo ${activeIndex + 1}`}
+                    className="object-contain"
+                    sizes="100vw"
+                    priority
+                  />
+                </motion.div>
+              </AnimatePresence>
             </div>
             {safeImages.length > 1 && (
               <>
@@ -171,25 +206,34 @@ export function ImmersiveGallery({ images, restaurantName }: ImmersiveGalleryPro
                   type="button"
                   variant="ghost"
                   size="icon"
-                  className="absolute left-2 top-1/2 -translate-y-1/2 bg-black/40 text-white hover:bg-black/60"
+                  className="absolute left-2 top-1/2 min-h-[var(--motion-touch-min)] min-w-[var(--motion-touch-min)] -translate-y-1/2 bg-black/40 text-white hover:bg-black/60"
                   onClick={goPrev}
                   aria-label="Previous photo"
                 >
-                  <ChevronLeft className="h-6 w-6" />
+                  <IconCrossfade iconKey={`prev-${activeIndex}`}>
+                    <ChevronLeft className="h-6 w-6" />
+                  </IconCrossfade>
                 </Button>
                 <Button
                   type="button"
                   variant="ghost"
                   size="icon"
-                  className="absolute right-2 top-1/2 -translate-y-1/2 bg-black/40 text-white hover:bg-black/60"
+                  className="absolute right-2 top-1/2 min-h-[var(--motion-touch-min)] min-w-[var(--motion-touch-min)] -translate-y-1/2 bg-black/40 text-white hover:bg-black/60"
                   onClick={goNext}
                   aria-label="Next photo"
                 >
-                  <ChevronRight className="h-6 w-6" />
+                  <IconCrossfade iconKey={`next-${activeIndex}`}>
+                    <ChevronRight className="h-6 w-6" />
+                  </IconCrossfade>
                 </Button>
-                <p className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-black/50 px-3 py-1 text-xs font-medium">
-                  {activeIndex + 1} / {safeImages.length}
-                </p>
+                <IconCrossfade
+                  iconKey={`${activeIndex}-${safeImages.length}`}
+                  className="absolute bottom-3 left-1/2 -translate-x-1/2"
+                >
+                  <p className="rounded-full bg-black/50 px-3 py-1 text-xs font-medium whitespace-nowrap">
+                    {activeIndex + 1} / {safeImages.length}
+                  </p>
+                </IconCrossfade>
                 <div className="flex gap-2 overflow-x-auto p-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                   {safeImages.map((url, idx) => (
                     <button

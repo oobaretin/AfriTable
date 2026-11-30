@@ -13,8 +13,13 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import { Loader2 } from "lucide-react";
 import { GoogleAuthButton } from "@/components/auth/GoogleAuthButton";
 import { AuthErrorBanner } from "@/components/auth/AuthErrorBanner";
+import { AuthFormShell } from "@/components/auth/AuthFormShell";
+import { AuthSessionPlaceholder } from "@/components/auth/AuthSessionPlaceholder";
+import { IconCrossfade } from "@/components/motion/IconCrossfade";
+import { PulseSuccess } from "@/components/motion/PulseSuccess";
 import { buildAuthCallbackUrl, sanitizeRedirectPath } from "@/lib/auth/config";
 
 const signupSchema = z.object({
@@ -38,6 +43,7 @@ function SignupForm() {
 
   const [formError, setFormError] = React.useState<string | null>(null);
   const [confirmationSent, setConfirmationSent] = React.useState(false);
+  const [signUpSuccess, setSignUpSuccess] = React.useState(false);
   const [isSubmitting, startTransition] = React.useTransition();
   const [authState, setAuthState] = React.useState<"checking" | "guest" | "redirecting">("checking");
 
@@ -92,6 +98,7 @@ function SignupForm() {
           role: "diner",
         })
         .throwOnError();
+      setSignUpSuccess(true);
       setAuthState("redirecting");
       router.replace(redirectTo);
       router.refresh();
@@ -103,18 +110,12 @@ function SignupForm() {
 
   if (authState !== "guest") {
     return (
-      <div className="mx-auto flex min-h-screen max-w-md items-center px-6 py-16">
-        <Card className="w-full">
-          <CardContent className="py-10 text-center text-sm text-muted-foreground">
-            {authState === "redirecting" ? "Taking you to your account…" : "Loading…"}
-          </CardContent>
-        </Card>
-      </div>
+      <AuthSessionPlaceholder mode={authState === "redirecting" ? "redirecting" : "loading"} />
     );
   }
 
   return (
-    <div className="mx-auto flex min-h-screen max-w-md items-center px-6 py-16">
+    <AuthFormShell>
       <Card className="w-full">
         <CardHeader>
           <CardTitle>Create an account</CardTitle>
@@ -124,16 +125,18 @@ function SignupForm() {
           <AuthErrorBanner message={formError} />
 
           {confirmationSent ? (
-            <p className="rounded-lg border border-border bg-muted/40 p-4 text-sm text-muted-foreground">
-              Check your email to confirm your account, then{" "}
-              <Link
-                href={authLink("/login", redirectTo)}
-                className="font-medium text-primary underline-offset-4 hover:underline"
-              >
-                log in
-              </Link>
-              .
-            </p>
+            <PulseSuccess success={confirmationSent} className="rounded-lg">
+              <p className="rounded-lg border border-border bg-muted/40 p-4 text-sm text-muted-foreground">
+                Check your email to confirm your account, then{" "}
+                <Link
+                  href={authLink("/login", redirectTo)}
+                  className="font-medium text-primary underline-offset-4 hover:underline"
+                >
+                  log in
+                </Link>
+                .
+              </p>
+            </PulseSuccess>
           ) : null}
 
           <GoogleAuthButton
@@ -207,9 +210,28 @@ function SignupForm() {
                 )}
               />
 
-              <Button type="submit" disabled={isSubmitting || confirmationSent}>
-                {isSubmitting ? "Creating account…" : "Create account"}
-              </Button>
+              <PulseSuccess
+                success={signUpSuccess}
+                onPulsed={() => setSignUpSuccess(false)}
+                className="w-full"
+              >
+                <Button
+                  type="submit"
+                  disabled={isSubmitting || confirmationSent}
+                  className="min-h-[var(--motion-touch-min)] w-full"
+                >
+                  {isSubmitting ? (
+                    <span className="inline-flex items-center gap-2">
+                      <IconCrossfade iconKey="loading">
+                        <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+                      </IconCrossfade>
+                      Creating account…
+                    </span>
+                  ) : (
+                    "Create account"
+                  )}
+                </Button>
+              </PulseSuccess>
             </form>
           </Form>
 
@@ -227,7 +249,7 @@ function SignupForm() {
           </p>
         </CardContent>
       </Card>
-    </div>
+    </AuthFormShell>
   );
 }
 

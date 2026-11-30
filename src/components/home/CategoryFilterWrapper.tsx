@@ -5,6 +5,7 @@ import { RestaurantGrid } from "./RestaurantGrid";
 import { StaffPicks } from "./StaffPicks";
 import { RestaurantDirectoryFilterBar } from "@/components/restaurants/RestaurantDirectoryFilterBar";
 import { useRestaurantFiltersContext } from "@/contexts/restaurant-filters-context";
+import { RevealMask } from "@/components/motion/RevealMask";
 
 export function CategoryFilterWrapper() {
   const { filteredResults } = useRestaurantFiltersContext();
@@ -27,15 +28,13 @@ export function CategoryFilterWrapper() {
 
   return (
     <div className="w-full">
-      <div className="bg-[#000814] px-6 pb-4 pt-2 text-center">
-        <h2 className="font-serif text-xl font-normal text-[#C69C2B] md:text-2xl">
-          Explore the directory
-        </h2>
+      <RevealMask className="bg-[#000814] px-6 pb-4 pt-2 text-center">
+        <h2 className="font-serif text-xl font-normal text-[#C69C2B] md:text-2xl">Explore the directory</h2>
         <p className="mx-auto mt-2 max-w-xl text-sm text-white/60">
-          Filter by name, city, cuisine, vibe, or zip code. All filters work together and update the URL so you can
-          share your search.
+          Search by name and cuisine first; open <span className="text-white/80">Refine search</span> for zip, city, vibe,
+          price, and sort. Filters sync to the URL so you can share your search.
         </p>
-      </div>
+      </RevealMask>
 
       <RestaurantDirectoryFilterBar />
 

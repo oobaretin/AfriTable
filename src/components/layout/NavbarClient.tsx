@@ -9,7 +9,9 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import type { Database } from "@db/database.types";
+import { Loader2 } from "lucide-react";
 import { NavbarSearch } from "@/components/layout/NavbarSearch";
+import { IconCrossfade } from "@/components/motion/IconCrossfade";
 
 type Profile = Database["public"]["Tables"]["profiles"]["Row"];
 
@@ -207,7 +209,14 @@ export function NavbarClient({ user: serverUser, profile: serverProfile }: Navba
 
           <div className="hidden items-center gap-2 md:flex relative z-[60]">
             {showAuthLoading ? (
-              <div className="h-9 w-44 animate-pulse rounded-md bg-muted" aria-hidden />
+              <div
+                className="flex min-h-[var(--motion-touch-min)] items-center gap-2 text-sm text-muted-foreground"
+                role="status"
+                aria-live="polite"
+              >
+                <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+                <span className="sr-only">Loading account</span>
+              </div>
             ) : isSignedIn ? (
               <>
                 <a
@@ -228,17 +237,33 @@ export function NavbarClient({ user: serverUser, profile: serverProfile }: Navba
                   variant="outline"
                   size="sm"
                   disabled={signingOut}
+                  className="min-h-[var(--motion-touch-min)]"
                   onClick={() => void handleSignOut()}
                 >
-                  {signingOut ? "Signing out…" : "Sign out"}
+                  {signingOut ? (
+                    <span className="inline-flex items-center gap-2">
+                      <IconCrossfade iconKey="signing-out">
+                        <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+                      </IconCrossfade>
+                      Signing out…
+                    </span>
+                  ) : (
+                    "Sign out"
+                  )}
                 </Button>
               </>
             ) : (
               <>
-                <a href="/login" className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground pointer-events-auto cursor-pointer relative z-50">
+                <a
+                  href="/login"
+                  className="inline-flex min-h-[var(--motion-touch-min)] items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground pointer-events-auto cursor-pointer relative z-50"
+                >
                   Sign in
                 </a>
-                <a href="/signup" className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 pointer-events-auto cursor-pointer relative z-50">
+                <a
+                  href="/signup"
+                  className="inline-flex min-h-[var(--motion-touch-min)] items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 pointer-events-auto cursor-pointer relative z-50"
+                >
                   Sign up
                 </a>
               </>

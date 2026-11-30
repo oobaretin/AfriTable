@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "../styles/motion-tokens.css";
 
 /* Prevent horizontal scroll and zoom issues */
 html {
