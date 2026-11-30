@@ -26,7 +26,6 @@ import {
 } from "@/lib/catalog-trust";
 import { CatalogTrustBadge } from "@/components/restaurant/CatalogTrustBadge";
 import { SimilarRestaurantsRow } from "@/components/restaurant/SimilarRestaurantsRow";
-import { restaurantCoverLayoutId } from "@/lib/motion/layout-id";
 import { ReviewsSection } from "@/components/restaurant/ReviewsSection";
 import { generateDefaultContent } from "@/lib/restaurant-content-helpers";
 import { formatTimeRange12h } from "@/lib/utils/time-format";
@@ -596,11 +595,7 @@ export default async function RestaurantProfilePage({ params }: { params: Promis
       </div>
 
       <DetailGallerySection>
-        <ImmersiveGallery
-          images={galleryImages}
-          restaurantName={restaurant.name}
-          coverLayoutId={restaurantCoverLayoutId(catalogSlug)}
-        />
+        <ImmersiveGallery images={galleryImages} restaurantName={restaurant.name} />
       </DetailGallerySection>
 
       {/* Main Layout - Single Grid for Proper Alignment */}

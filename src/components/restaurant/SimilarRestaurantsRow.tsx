@@ -36,7 +36,7 @@ export function SimilarRestaurantsRow({ restaurants }: SimilarRestaurantsRowProp
                   restaurant={r}
                   href={`/restaurants/${encodeURIComponent(r.slug || r.id)}`}
                   index={index}
-                  morphCover
+                  morphCover={false}
                 />
               </StageFocus.Item>
             ))

@@ -20,7 +20,7 @@ export function RevealMask({ className, children, ...rest }: RevealMaskProps) {
       variants={variants}
       initial="hidden"
       whileInView="show"
-      viewport={{ once: true, amount: 0.2 }}
+      viewport={{ once: true, amount: 0.01, margin: "0px 0px -40px 0px" }}
       {...rest}
     >
       {children}

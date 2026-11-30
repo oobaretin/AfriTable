@@ -55,12 +55,11 @@ export function RestaurantCoverImage({
   height,
 }: RestaurantCoverImageProps) {
   const candidates = React.useMemo(() => buildCandidateList(src, fallbacks), [src, fallbacks]);
-  const candidateKey = React.useMemo(() => candidates.join("\0"), [candidates]);
+  const candidateKey = React.useMemo(() => candidates.join("\\0"), [candidates]);
   const [index, setIndex] = React.useState(0);
   /** Last photo that successfully decoded — kept visible while probing fallbacks. */
   const [settledSrc, setSettledSrc] = React.useState<string | null>(null);
   const currentSrc = candidates[Math.min(index, candidates.length - 1)] ?? RESTAURANT_BRAND_PLACEHOLDER;
-  const currentReady = settledSrc === currentSrc;
 
   React.useEffect(() => {
     setIndex(0);
@@ -140,7 +139,6 @@ export function RestaurantCoverImage({
           decoding="async"
         />
         {settledSrc && settledSrc !== currentSrc ? (
-          /* eslint-disable-next-line @next/next/no-img-element -- keep last-good frame during fallback probe */
           <img
             key={`settled-${settledSrc}`}
             src={settledSrc}
@@ -151,14 +149,11 @@ export function RestaurantCoverImage({
             referrerPolicy="no-referrer"
           />
         ) : null}
-        {/* eslint-disable-next-line @next/next/no-img-element -- Maps + arbitrary website hosts */}
         <img
           key={currentSrc}
           src={currentSrc}
           alt={alt}
-          className={`${imgClass} transition-opacity duration-200 ${
-            currentReady ? "opacity-100" : "opacity-0"
-          }`}
+          className={`${imgClass} transition-opacity duration-200 opacity-100`}
           loading={priority ? "eager" : loading ?? "lazy"}
           decoding="async"
           referrerPolicy="no-referrer"
