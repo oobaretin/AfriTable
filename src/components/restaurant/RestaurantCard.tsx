@@ -229,27 +229,31 @@ export function RestaurantCard({
         className="block relative z-10 pointer-events-auto touch-manipulation"
       >
         <div className="relative aspect-[4/3] w-full overflow-hidden bg-white/5">
+          {/* Base cover stays on the card when layoutId morphs to detail (Framer "teleports" the motion layer). */}
+          <RestaurantCoverImage
+            src={imgSrc}
+            fallbacks={imageFallbacks}
+            alt={restaurant.name}
+            className="object-cover transition-transform duration-500 group-hover:scale-110"
+            priority={shouldPriorityLoad}
+            loading={shouldPriorityLoad ? undefined : "lazy"}
+          />
           {coverLayoutId ? (
-            <motion.div layoutId={coverLayoutId} className="absolute inset-0 overflow-hidden rounded-none">
+            <motion.div
+              layoutId={coverLayoutId}
+              className="absolute inset-0 overflow-hidden rounded-none"
+              aria-hidden
+            >
               <RestaurantCoverImage
                 src={imgSrc}
                 fallbacks={imageFallbacks}
-                alt={restaurant.name}
-                className="object-cover transition-transform duration-500 group-hover:scale-110"
+                alt=""
+                className="object-cover"
                 priority={shouldPriorityLoad}
                 loading={shouldPriorityLoad ? undefined : "lazy"}
               />
             </motion.div>
-          ) : (
-            <RestaurantCoverImage
-              src={imgSrc}
-              fallbacks={imageFallbacks}
-              alt={restaurant.name}
-              className="object-cover transition-transform duration-500 group-hover:scale-110"
-              priority={shouldPriorityLoad}
-              loading={shouldPriorityLoad ? undefined : "lazy"}
-            />
-          )}
+          ) : null}
           {/* Gold Star for Featured */}
           {isFeatured && (
             <div className="absolute top-4 left-4 z-10">

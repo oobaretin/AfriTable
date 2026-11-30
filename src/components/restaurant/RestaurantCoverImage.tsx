@@ -55,23 +55,28 @@ export function RestaurantCoverImage({
   height,
 }: RestaurantCoverImageProps) {
   const candidates = React.useMemo(() => buildCandidateList(src, fallbacks), [src, fallbacks]);
+  const candidateKey = React.useMemo(() => candidates.join("\0"), [candidates]);
   const [index, setIndex] = React.useState(0);
-  /** True once off-DOM probe (or onLoad) confirms pixels; avoids mounting dead URLs (broken icon). */
-  const [remoteValidated, setRemoteValidated] = React.useState(false);
+  /** Last photo that successfully decoded — kept visible while probing fallbacks. */
+  const [settledSrc, setSettledSrc] = React.useState<string | null>(null);
+  const currentSrc = candidates[Math.min(index, candidates.length - 1)] ?? RESTAURANT_BRAND_PLACEHOLDER;
+  const currentReady = settledSrc === currentSrc;
 
   React.useEffect(() => {
     setIndex(0);
-    setRemoteValidated(false);
-  }, [candidates]);
+    setSettledSrc(null);
+  }, [candidateKey]);
 
-  const currentSrc = candidates[Math.min(index, candidates.length - 1)] ?? RESTAURANT_BRAND_PLACEHOLDER;
   const brand = isAfriTableBrandImage(currentSrc);
   /** All remote http(s) photos use native img + no-referrer (Maps, CDN, restaurant sites). */
   const useNativeImg =
     !brand && (currentSrc.startsWith("http://") || currentSrc.startsWith("https://"));
 
+  const markSettled = React.useCallback((url: string) => {
+    setSettledSrc(url);
+  }, []);
+
   const tryNextCandidate = React.useCallback(() => {
-    setRemoteValidated(false);
     setIndex((current) => (current + 1 < candidates.length ? current + 1 : current));
   }, [candidates.length]);
 
@@ -90,7 +95,7 @@ export function RestaurantCoverImage({
       window.clearTimeout(timeoutId);
       const ok = probe.naturalWidth >= 2;
       if (!ok) tryNextCandidate();
-      else setRemoteValidated(true);
+      else markSettled(currentSrc);
     };
     probe.onerror = () => {
       if (cancelled) return;
@@ -104,7 +109,7 @@ export function RestaurantCoverImage({
       probe.onload = null;
       probe.onerror = null;
     };
-  }, [brand, useNativeImg, currentSrc, tryNextCandidate, index, candidates.length]);
+  }, [brand, useNativeImg, currentSrc, tryNextCandidate, markSettled, index, candidates.length]);
 
   const handleRemoteLoad = React.useCallback(
     (e: React.SyntheticEvent<HTMLImageElement>) => {
@@ -113,9 +118,9 @@ export function RestaurantCoverImage({
         tryNextCandidate();
         return;
       }
-      setRemoteValidated(true);
+      markSettled(currentSrc);
     },
-    [tryNextCandidate],
+    [tryNextCandidate, markSettled, currentSrc],
   );
 
   if (useNativeImg) {
@@ -134,22 +139,34 @@ export function RestaurantCoverImage({
           className={underlayClass}
           decoding="async"
         />
-        {remoteValidated ? (
-          /* eslint-disable-next-line @next/next/no-img-element -- Maps + arbitrary website hosts */
+        {settledSrc && settledSrc !== currentSrc ? (
+          /* eslint-disable-next-line @next/next/no-img-element -- keep last-good frame during fallback probe */
           <img
-            key={currentSrc}
-            src={currentSrc}
-            alt={alt}
-            className={`${imgClass} transition-opacity duration-200 opacity-100`}
-            loading={priority ? "eager" : loading ?? "lazy"}
+            key={`settled-${settledSrc}`}
+            src={settledSrc}
+            alt=""
+            aria-hidden
+            className={`${imgClass} pointer-events-none`}
             decoding="async"
             referrerPolicy="no-referrer"
-            onLoad={handleRemoteLoad}
-            onError={tryNextCandidate}
-            width={fill ? undefined : width ?? 128}
-            height={fill ? undefined : height ?? 128}
           />
         ) : null}
+        {/* eslint-disable-next-line @next/next/no-img-element -- Maps + arbitrary website hosts */}
+        <img
+          key={currentSrc}
+          src={currentSrc}
+          alt={alt}
+          className={`${imgClass} transition-opacity duration-200 ${
+            currentReady ? "opacity-100" : "opacity-0"
+          }`}
+          loading={priority ? "eager" : loading ?? "lazy"}
+          decoding="async"
+          referrerPolicy="no-referrer"
+          onLoad={handleRemoteLoad}
+          onError={tryNextCandidate}
+          width={fill ? undefined : width ?? 128}
+          height={fill ? undefined : height ?? 128}
+        />
       </div>
     );
   }
