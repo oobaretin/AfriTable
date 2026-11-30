@@ -129,10 +129,10 @@ export function OwnerDashboard({ restaurantName }: { restaurantName: string }) {
   }
 
   return (
-    <div className="mx-auto flex min-h-screen max-w-6xl flex-col gap-6 px-6 py-10 md:py-12">
+    <div className="account-shell mx-auto flex min-h-screen max-w-6xl flex-col gap-6 px-6 py-10 md:py-12">
       <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
         <div>
-          <h1 className="text-3xl font-semibold tracking-tight">Dashboard</h1>
+          <h1 className="page-title">Dashboard</h1>
           <p className="text-muted-foreground">Managing: <span className="font-medium text-foreground">{restaurantName}</span></p>
         </div>
         <div className="flex flex-wrap items-center gap-2">

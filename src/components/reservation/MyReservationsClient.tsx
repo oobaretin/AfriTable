@@ -82,11 +82,11 @@ export function MyReservationsClient() {
     .sort((a, b) => reservationStart(b).getTime() - reservationStart(a).getTime());
 
   return (
-    <div className="mx-auto flex min-h-screen max-w-6xl flex-col gap-6 px-6 py-10 md:py-14">
+    <div className="account-shell mx-auto flex min-h-screen max-w-6xl flex-col gap-6 px-6 py-10 md:py-14">
       <RevealMask className="flex items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-semibold tracking-tight">My Reservations</h1>
-          <p className="text-muted-foreground">Manage upcoming bookings, reviews, and cancellations.</p>
+          <h1 className="page-title">My Reservations</h1>
+          <p className="page-lede">Manage upcoming bookings, reviews, and cancellations.</p>
         </div>
         <Button asChild variant="outline" className="min-h-[var(--motion-touch-min)]">
           <Link href="/restaurants">Browse restaurants</Link>

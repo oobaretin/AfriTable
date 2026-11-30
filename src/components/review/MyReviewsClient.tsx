@@ -35,11 +35,11 @@ export function MyReviewsClient() {
   });
 
   return (
-    <div className="mx-auto flex min-h-screen max-w-5xl flex-col gap-6 px-6 py-10 md:py-14">
+    <div className="account-shell mx-auto flex min-h-screen max-w-5xl flex-col gap-6 px-6 py-10 md:py-14">
       <div className="flex items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-semibold tracking-tight">My Reviews</h1>
-          <p className="text-muted-foreground">Your review history and edits (within 30 days).</p>
+          <h1 className="page-title">My Reviews</h1>
+          <p className="page-lede">Your review history and edits (within 30 days).</p>
         </div>
         <Button asChild variant="outline">
           <Link href="/restaurants">Browse restaurants</Link>

@@ -139,14 +139,14 @@ export function DinerDashboard() {
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-6 py-12">
+    <div className="account-shell max-w-7xl mx-auto px-6 py-12">
       {/* Header with "Passport" Stats */}
       <div className="bg-brand-dark rounded-[2rem] p-8 mb-12 text-white relative overflow-hidden">
         <div className="absolute top-0 right-0 p-8 opacity-10 text-9xl">🥘</div>
         
         <div className="relative z-10 flex flex-col md:flex-row justify-between items-center gap-8">
           <div>
-            <h1 className="text-3xl font-black mb-2 uppercase tracking-tight">Diner Passport</h1>
+            <h1 className="page-title mb-2 uppercase tracking-tight">Diner Passport</h1>
             <p className="text-slate-400 font-medium italic">Welcome back, {userName}. Your table is ready.</p>
           </div>
           

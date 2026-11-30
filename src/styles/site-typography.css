@@ -63,6 +63,55 @@ body:has(.site-typography) {
   color: var(--landing-ink);
 }
 
+/* —— Inner pages (account, utility, auth) —— */
+.site-typography .page-title {
+  font-family: var(--display);
+  font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+  font-weight: 420;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  font-variation-settings: "SOFT" 15, "WONK" 1;
+  color: var(--landing-ink);
+  text-wrap: balance;
+  text-transform: none;
+}
+
+.site-typography .page-title--lg {
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  line-height: 1.08;
+}
+
+.site-typography .page-lede {
+  font-family: var(--sans);
+  font-size: var(--fs-body);
+  line-height: 1.55;
+  color: var(--landing-ink-muted);
+}
+
+.site-typography .account-shell h1:not(.page-title) {
+  font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+  line-height: 1.12;
+  font-weight: 420;
+}
+
+.site-typography .auth-shell [data-slot="card-title"] {
+  font-size: clamp(1.35rem, 2.4vw, 1.55rem);
+  font-weight: 480;
+}
+
+.site-typography .auth-shell [data-slot="card-description"] {
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--landing-ink-muted);
+}
+
+.site-typography [data-slot="tabs-list"] [data-slot="tabs-trigger"] {
+  font-family: var(--sans);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
 .site-typography #hero-search h2 {
   font-size: var(--fs-display);
   line-height: 0.94;

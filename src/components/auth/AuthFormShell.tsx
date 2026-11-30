@@ -12,7 +12,7 @@ export function AuthFormShell({
   className?: string;
 }) {
   return (
-    <div className={cn("mx-auto flex min-h-screen max-w-md items-center px-6 py-16", className)}>
+    <div className={cn("auth-shell mx-auto flex min-h-screen max-w-md items-center px-6 py-16", className)}>
       <RevealMask className="w-full">{children}</RevealMask>
     </div>
   );

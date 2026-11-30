@@ -140,11 +140,11 @@ export function ProfileClient() {
   }
 
   return (
-    <div className="mx-auto flex min-h-screen max-w-5xl flex-col gap-6 px-6 py-10 md:py-14">
+    <div className="account-shell mx-auto flex min-h-screen max-w-5xl flex-col gap-6 px-6 py-10 md:py-14">
       <RevealMask className="flex items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-semibold tracking-tight">Profile</h1>
-          <p className="text-muted-foreground">Account details and preferences.</p>
+          <h1 className="page-title">Profile</h1>
+          <p className="page-lede">Account details and preferences.</p>
         </div>
       </RevealMask>
 

@@ -15,8 +15,8 @@ export function PageHeader({
   return (
     <div className={cn("flex flex-col gap-3 md:flex-row md:items-end md:justify-between", className)}>
       <div>
-        <h1 className="text-balance text-3xl font-semibold tracking-tight md:text-4xl">{title}</h1>
-        {description ? <p className="mt-2 text-muted-foreground">{description}</p> : null}
+        <h1 className="page-title page-title--lg text-balance">{title}</h1>
+        {description ? <p className="page-lede mt-2">{description}</p> : null}
       </div>
       {right ? <div className="flex items-center gap-2">{right}</div> : null}
     </div>

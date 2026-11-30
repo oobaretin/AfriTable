@@ -11,9 +11,9 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
   }, [error]);
 
   return (
-    <main className="mx-auto flex max-w-2xl flex-col items-start gap-4 px-6 py-16">
-      <h1 className="text-3xl font-semibold tracking-tight">Something went wrong</h1>
-      <p className="text-muted-foreground">
+    <main className="site-typography mx-auto flex max-w-2xl flex-col items-start gap-4 px-6 py-16">
+      <h1 className="page-title">Something went wrong</h1>
+      <p className="page-lede">
         Please try again. If the issue continues, go back home and retry your last action.
       </p>
       <div className="flex flex-wrap gap-3 pt-2">
