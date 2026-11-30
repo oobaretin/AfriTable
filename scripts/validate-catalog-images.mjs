@@ -53,6 +53,12 @@ function isProbeUnreliableUrl(url) {
   );
 }
 
+/** Browser 403 hotlinks — strip without probing (mirrors `restaurant-image.ts`). */
+function isStaleGoogleVenuePhoto(url) {
+  const u = String(url || "").trim();
+  return /googleusercontent\.com\/gps-cs-s\/AHRPT/i.test(u) || /googleusercontent\.com\/grass-cs\//i.test(u);
+}
+
 function probeUrl(url) {
   return new Promise((resolve) => {
     const parsed = new URL(url);
@@ -138,6 +144,7 @@ async function main() {
 
   let restaurantsTouched = 0;
   let urlsRemoved = 0;
+  let staleGoogleRemoved = 0;
   const details = [];
 
   for (const entry of catalog) {
@@ -145,6 +152,11 @@ async function main() {
     const after = before.filter((raw) => {
       const url = String(raw ?? "").trim();
       if (!url || isSkippableUrl(url)) return true;
+      if (isStaleGoogleVenuePhoto(url)) {
+        staleGoogleRemoved++;
+        urlsRemoved++;
+        return false;
+      }
       if (!toProbe.includes(url)) return true;
       if (dead.has(url)) {
         urlsRemoved++;
@@ -172,6 +184,7 @@ async function main() {
     probed: toProbe.length,
     alive: alive.size,
     dead: dead.size,
+    staleGoogleRemoved,
     restaurantsTouched,
     urlsRemoved,
     details: details.slice(0, 100),
@@ -182,6 +195,7 @@ async function main() {
   console.log(`  Probed:       ${toProbe.length}`);
   console.log(`  Alive:        ${alive.size}`);
   console.log(`  Dead:         ${dead.size}`);
+  console.log(`  Stale Google: ${staleGoogleRemoved} stripped`);
   console.log(`  Restaurants:  ${restaurantsTouched} updated`);
   console.log(`  URLs removed: ${urlsRemoved}`);
 

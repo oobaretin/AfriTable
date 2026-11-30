@@ -4,11 +4,17 @@ import * as React from "react";
 import { useRouter } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import { addDays, format, parseISO } from "date-fns";
-import { X, ChevronLeft } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ChevronLeft, Loader2, X } from "lucide-react";
 import Image from "next/image";
+import { IconCrossfade } from "@/components/motion/IconCrossfade";
+import { PulseSuccess } from "@/components/motion/PulseSuccess";
+import { StageFocus } from "@/components/motion/StageFocus";
+import { MOTION_MS } from "@/lib/motion/durations";
+import { usePrefersReducedMotion, transitionOrNone } from "@/lib/motion/reduced-motion";
+import { SPRING_SNAP } from "@/lib/motion/springs";
 import { Calendar } from "@/components/ui/calendar";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Skeleton } from "@/components/ui/skeleton";
 import { GuestCheckoutForm } from "@/components/reservation/GuestCheckoutForm";
 import { formatTime12h } from "@/lib/utils/time-format";
 import type { OpenBookingDrawerOptions } from "@/lib/booking-drawer-types";
@@ -42,8 +48,10 @@ function resolveInitialStep(state: OpenBookingDrawerOptions | null): DrawerStep 
 export function BookingDrawer({ drawerState, isOpen, onClose }: BookingDrawerProps) {
   const router = useRouter();
   const restaurant = drawerState?.restaurant ?? null;
+  const reduced = usePrefersReducedMotion();
 
   const [step, setStep] = React.useState<DrawerStep>("details");
+  const [continuePulse, setContinuePulse] = React.useState(false);
   const [date, setDate] = React.useState<Date | undefined>(undefined);
   const [guests, setGuests] = React.useState(2);
   const [selectedTime, setSelectedTime] = React.useState<string | null>(null);
@@ -116,6 +124,7 @@ export function BookingDrawer({ drawerState, isOpen, onClose }: BookingDrawerPro
   function handleDetailsContinue(e: React.FormEvent) {
     e.preventDefault();
     if (!selectedTime || !dateStr) return;
+    setContinuePulse(true);
     setStep("guest");
   }
 
@@ -146,20 +155,38 @@ export function BookingDrawer({ drawerState, isOpen, onClose }: BookingDrawerPro
     },
   };
 
-  return (
-    <>
-      {isOpen && (
-        <div className="fixed inset-0 z-40 bg-black/50 transition-opacity" onClick={onClose} aria-hidden />
-      )}
+  const panelTransition = reduced ? { duration: 0 } : SPRING_SNAP;
+  const stepTransition = transitionOrNone(
+    { duration: MOTION_MS.base / 1000, ease: [0.22, 1, 0.36, 1] },
+    reduced,
+  );
 
-      <div
-        className={`fixed top-0 right-0 z-50 h-full w-full max-w-md transform shadow-2xl transition-transform duration-300 ease-in-out ${
-          isOpen ? "translate-x-0" : "translate-x-full"
-        }`}
-        role="dialog"
-        aria-modal="true"
-        aria-label={`Book at ${restaurant.name}`}
-      >
+  return (
+    <AnimatePresence>
+      {isOpen && restaurant ? (
+        <>
+          <motion.div
+            key="booking-drawer-overlay"
+            className="fixed inset-0 z-40 bg-black/50"
+            initial={reduced ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={reduced ? undefined : { opacity: 0 }}
+            transition={stepTransition}
+            onClick={onClose}
+            aria-hidden
+          />
+
+          <motion.div
+            key="booking-drawer-panel"
+            className="fixed top-0 right-0 z-50 h-full w-full max-w-md shadow-2xl"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Book at ${restaurant.name}`}
+            initial={reduced ? false : { x: "100%" }}
+            animate={{ x: 0 }}
+            exit={reduced ? undefined : { x: "100%" }}
+            transition={panelTransition}
+          >
         <div className="absolute inset-0 bg-[#050A18]/95 backdrop-blur-xl" />
 
         <div className="relative flex h-full flex-col overflow-y-auto">
@@ -169,15 +196,19 @@ export function BookingDrawer({ drawerState, isOpen, onClose }: BookingDrawerPro
                 <button
                   type="button"
                   onClick={() => setStep("details")}
-                  className="mb-3 inline-flex items-center gap-1 text-xs font-semibold text-white/60 hover:text-white"
+                  className="mb-3 inline-flex min-h-[var(--motion-touch-min)] items-center gap-1 text-xs font-semibold text-white/60 hover:text-white"
                 >
-                  <ChevronLeft className="h-4 w-4" />
+                  <IconCrossfade iconKey="back">
+                    <ChevronLeft className="h-4 w-4" />
+                  </IconCrossfade>
                   Change date &amp; time
                 </button>
               ) : null}
-              <p className="mb-1 text-[10px] font-black uppercase tracking-[0.4em] text-[#C69C2B]">
-                {step === "details" ? "Book a table" : "Confirm details"}
-              </p>
+              <IconCrossfade iconKey={step}>
+                <p className="mb-1 text-[10px] font-black uppercase tracking-[0.4em] text-[#C69C2B]">
+                  {step === "details" ? "Book a table" : "Confirm details"}
+                </p>
+              </IconCrossfade>
               <h2 className="text-2xl font-black uppercase italic tracking-tight text-white">{restaurant.name}</h2>
               {dateStr && selectedTime && step === "guest" ? (
                 <p className="mt-2 text-sm text-white/60">
@@ -189,7 +220,7 @@ export function BookingDrawer({ drawerState, isOpen, onClose }: BookingDrawerPro
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg p-2 text-white/60 transition-colors hover:bg-white/10 hover:text-white"
+              className="flex min-h-[var(--motion-touch-min)] min-w-[var(--motion-touch-min)] items-center justify-center rounded-lg p-2 text-white/60 transition-colors hover:bg-white/10 hover:text-white"
               aria-label="Close booking drawer"
             >
               <X className="h-5 w-5" />
@@ -197,8 +228,17 @@ export function BookingDrawer({ drawerState, isOpen, onClose }: BookingDrawerPro
           </div>
 
           <div className="flex-1 p-6">
-            {step === "details" ? (
-              <form onSubmit={handleDetailsContinue} className="space-y-6">
+            <AnimatePresence mode="wait" initial={false}>
+              {step === "details" ? (
+                <motion.form
+                  key="details"
+                  onSubmit={handleDetailsContinue}
+                  className="space-y-6"
+                  initial={reduced ? false : { opacity: 0, x: 16 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={reduced ? undefined : { opacity: 0, x: -16 }}
+                  transition={stepTransition}
+                >
                 <div>
                   <label className="mb-2 block text-[10px] font-black uppercase tracking-[0.3em] text-[#C69C2B]">
                     Guests
@@ -207,7 +247,8 @@ export function BookingDrawer({ drawerState, isOpen, onClose }: BookingDrawerPro
                     <button
                       type="button"
                       onClick={() => setGuests(Math.max(1, guests - 1))}
-                      className="flex h-10 w-10 items-center justify-center rounded-lg text-white/80 hover:bg-white/10"
+                      className="flex min-h-[var(--motion-touch-min)] min-w-[var(--motion-touch-min)] items-center justify-center rounded-lg text-white/80 hover:bg-white/10"
+                      aria-label="Decrease party size"
                     >
                       −
                     </button>
@@ -217,7 +258,8 @@ export function BookingDrawer({ drawerState, isOpen, onClose }: BookingDrawerPro
                     <button
                       type="button"
                       onClick={() => setGuests(Math.min(20, guests + 1))}
-                      className="flex h-10 w-10 items-center justify-center rounded-lg text-white/80 hover:bg-white/10"
+                      className="flex min-h-[var(--motion-touch-min)] min-w-[var(--motion-touch-min)] items-center justify-center rounded-lg text-white/80 hover:bg-white/10"
+                      aria-label="Increase party size"
                     >
                       +
                     </button>
@@ -257,7 +299,15 @@ export function BookingDrawer({ drawerState, isOpen, onClose }: BookingDrawerPro
                     Time
                   </label>
                   {isLoading ? (
-                    <Skeleton className="h-[42px] w-full rounded-xl bg-white/10" />
+                    <div
+                      className="flex h-[42px] w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 text-xs text-white/60"
+                      role="status"
+                    >
+                      <IconCrossfade iconKey="loading-times">
+                        <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+                      </IconCrossfade>
+                      Loading times…
+                    </div>
                   ) : error ? (
                     <p className="text-sm text-red-300">Couldn&apos;t load times. Try another date.</p>
                   ) : slots.length > 0 ? (
@@ -291,27 +341,46 @@ export function BookingDrawer({ drawerState, isOpen, onClose }: BookingDrawerPro
                   )}
                 </div>
 
-                <button
-                  type="submit"
-                  disabled={!selectedTime || !dateStr || isLoading}
-                  className="w-full rounded-full bg-[#A33B32] px-8 py-4 text-sm font-black uppercase tracking-widest text-white transition-all hover:bg-[#A33B32]/90 disabled:cursor-not-allowed disabled:opacity-50"
+                <PulseSuccess
+                  success={continuePulse}
+                  onPulsed={() => setContinuePulse(false)}
+                  className="w-full"
                 >
-                  Continue
-                </button>
-              </form>
-            ) : (
-              <div className="rounded-2xl bg-white p-5 text-slate-900 shadow-xl">
-                <GuestCheckoutForm
-                  summary={summary}
-                  restaurantSlug={restaurant.slug}
-                  date={dateStr}
-                  time={selectedTime ?? ""}
-                  party={partySize}
-                  onBack={() => setStep("details")}
-                  onSuccess={handleBookingSuccess}
-                />
-              </div>
-            )}
+                  <button
+                    type="submit"
+                    disabled={!selectedTime || !dateStr || isLoading}
+                    className="min-h-[var(--motion-touch-min)] w-full rounded-full bg-[#A33B32] px-8 py-4 text-sm font-black uppercase tracking-widest text-white transition-all hover:bg-[#A33B32]/90 disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    Continue
+                  </button>
+                </PulseSuccess>
+                </motion.form>
+              ) : (
+                <motion.div
+                  key="guest"
+                  className="rounded-2xl bg-white p-5 text-slate-900 shadow-xl"
+                  initial={reduced ? false : { opacity: 0, x: 16 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={reduced ? undefined : { opacity: 0, x: -16 }}
+                  transition={stepTransition}
+                >
+                  <StageFocus className="grid gap-4">
+                    <StageFocus.Item>
+                      <GuestCheckoutForm
+                        summary={summary}
+                        restaurantSlug={restaurant.slug}
+                        date={dateStr}
+                        time={selectedTime ?? ""}
+                        party={partySize}
+                        onBack={() => setStep("details")}
+                        onSuccess={handleBookingSuccess}
+                        motionVariant="drawer"
+                      />
+                    </StageFocus.Item>
+                  </StageFocus>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
 
           <div className="flex flex-col items-center gap-3 border-t border-white/10 p-6">
@@ -323,7 +392,9 @@ export function BookingDrawer({ drawerState, isOpen, onClose }: BookingDrawerPro
             </p>
           </div>
         </div>
-      </div>
-    </>
+          </motion.div>
+        </>
+      ) : null}
+    </AnimatePresence>
   );
 }

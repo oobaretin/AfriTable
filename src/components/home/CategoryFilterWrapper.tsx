@@ -31,8 +31,9 @@ export function CategoryFilterWrapper() {
       <RevealMask className="bg-[#000814] px-6 pb-4 pt-2 text-center">
         <h2 className="font-serif text-xl font-normal text-[#C69C2B] md:text-2xl">Explore the directory</h2>
         <p className="mx-auto mt-2 max-w-xl text-sm text-white/60">
-          Search by name and cuisine first; open <span className="text-white/80">Refine search</span> for zip, city, vibe,
-          price, and sort. Filters sync to the URL so you can share your search.
+          Use the same search as home — <span className="text-white/80">city or restaurant name</span> — then cuisine
+          chips. Open <span className="text-white/80">Refine search</span> for zip, vibe, price, and sort. Filters sync
+          to the URL so you can share your search.
         </p>
       </RevealMask>
 

@@ -32,6 +32,8 @@ data/consolidate-report.json
 data/missing-catalog-import.json
 data/quality-audit.json
 data/backfill-images-report.json
+data/backfill-website-images-report.json
+data/validate-images-report.json
 data/serpapi-scrape-plan.json
 
 # scraped data (never commit)

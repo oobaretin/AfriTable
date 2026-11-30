@@ -154,27 +154,5 @@ export function pickHomepageSpotlight(restaurants: JSONRestaurant[], limit = 6):
     usedIds.add(r.id);
   }
 
-  // #region agent log
-  if (typeof fetch !== "undefined") {
-    fetch("http://127.0.0.1:7334/ingest/db39d61a-a551-4eae-93f4-8f741a47f367", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "X-Debug-Session-Id": "c696a7" },
-      body: JSON.stringify({
-        sessionId: "c696a7",
-        runId: "post-fix-5",
-        hypothesisId: "H5",
-        location: "catalog-list-item.ts:pickHomepageSpotlight",
-        message: "homepage spotlight picked",
-        data: {
-          count: out.length,
-          ids: out.map((r) => r.id),
-          skippedNoCover: sorted.filter(({ r }) => !pickable(r)).map(({ r }) => r.id).slice(0, 12),
-        },
-        timestamp: Date.now(),
-      }),
-    }).catch(() => {});
-  }
-  // #endregion
-
   return out.slice(0, limit).map(toCatalogListItem);
 }

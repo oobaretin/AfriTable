@@ -17,12 +17,14 @@ import { PriceFilter } from "@/components/home/PriceFilter";
 import { SortFilter } from "@/components/home/SortFilter";
 import { useRestaurantFiltersContext } from "@/contexts/restaurant-filters-context";
 
-function RestaurantNameSearch({
+function DirectoryUnifiedSearch({
   value,
   onChange,
+  onCommit,
 }: {
   value: string;
   onChange: (value: string) => void;
+  onCommit: () => void;
 }) {
   const inputId = React.useId();
 
@@ -30,14 +32,20 @@ function RestaurantNameSearch({
     <div className="relative">
       <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white/40" />
       <input
-        id={`${inputId}-restaurant-name-search`}
-        name="restaurantName"
+        id={`${inputId}-directory-unified-search`}
+        name="directorySearch"
         type="search"
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        placeholder="Search by restaurant name"
+        onKeyDown={(e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            onCommit();
+          }
+        }}
+        placeholder="City or restaurant name"
         className="min-h-[var(--motion-touch-min)] w-full rounded-lg border border-white/10 bg-white/5 py-3 pl-10 pr-4 text-sm text-white placeholder:text-white/40 focus:border-[#C69C2B]/50 focus:outline-none focus:ring-2 focus:ring-[#C69C2B]/20"
-        aria-label="Search restaurants by name"
+        aria-label="Search by city or restaurant name"
       />
     </div>
   );
@@ -128,9 +136,9 @@ export function RestaurantDirectoryFilterBar() {
     setZip,
     setRadius,
     setVibe,
-    setQ,
     setPrice,
     setSort,
+    applyDirectorySearch,
     zipSearchActive,
     isFilterPending,
   } = useRestaurantFiltersContext();
@@ -138,31 +146,49 @@ export function RestaurantDirectoryFilterBar() {
   const advancedCount = countAdvancedDirectoryFilters(filters);
   const [refineOpen, setRefineOpen] = React.useState(advancedCount > 0);
 
-  const [nameQuery, setNameQuery] = React.useState(filters.q);
+  const [searchDraft, setSearchDraft] = React.useState(filters.q || filters.city);
 
   React.useEffect(() => {
-    setNameQuery(filters.q);
-  }, [filters.q]);
+    setSearchDraft(filters.q || filters.city);
+  }, [filters.q, filters.city]);
 
   React.useEffect(() => {
     if (advancedCount > 0) setRefineOpen(true);
   }, [advancedCount]);
 
+  const commitUnifiedSearch = React.useCallback(() => {
+    applyDirectorySearch(searchDraft);
+  }, [applyDirectorySearch, searchDraft]);
+
   React.useEffect(() => {
     const handle = window.setTimeout(() => {
-      if (nameQuery.trim() !== filters.q) {
-        setQ(nameQuery);
+      const trimmed = searchDraft.trim();
+      if (!trimmed) {
+        if (filters.q || filters.city) {
+          applyDirectorySearch("");
+        }
+        return;
       }
-    }, 300);
+      if (filters.city && trimmed.toLowerCase() === filters.city.toLowerCase()) return;
+      if (trimmed === filters.q) return;
+      const typingAsName = trimmed.length > 0;
+      if (typingAsName && trimmed !== filters.q) {
+        applyDirectorySearch(trimmed);
+      }
+    }, 350);
     return () => window.clearTimeout(handle);
-  }, [nameQuery, filters.q, setQ]);
+  }, [searchDraft, filters.q, filters.city, applyDirectorySearch]);
 
   const refinePanelId = React.useId();
 
   return (
     <section className="sticky top-0 z-30 border-b border-white/10 bg-[#050A18]/95 backdrop-blur-md">
       <div className="mx-auto max-w-6xl space-y-4 px-6 py-4">
-        <RestaurantNameSearch value={nameQuery} onChange={setNameQuery} />
+        <DirectoryUnifiedSearch
+          value={searchDraft}
+          onChange={setSearchDraft}
+          onCommit={commitUnifiedSearch}
+        />
 
         <div className="min-w-0 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <CategoryFilter activeCategory={filters.cuisine} setActiveCategory={setCuisine} />

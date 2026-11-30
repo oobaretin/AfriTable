@@ -273,7 +273,6 @@ async function getRestaurantById(id: string): Promise<RestaurantDetail | null> {
       console.error(`[RestaurantPage] 💡 Run: npm run activate:restaurants to activate this restaurant`);
     } else {
       console.error(`[RestaurantPage] No restaurant found with id: ${id}`);
-      console.error(`[RestaurantPage] 💡 Check: /api/debug/restaurant/${encodeURIComponent(id)}`);
     }
     return null;
   }

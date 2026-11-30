@@ -1,4 +1,4 @@
-import { cityFromUrlToDisplay, normalizeCityForSearch } from "@/lib/hero-city";
+import { cityFromUrlToDisplay, filterCitySuggestions, normalizeCityForSearch } from "@/lib/hero-city";
 import type { VibeFilterOption } from "@/lib/restaurant-list-filters";
 
 export type RestaurantSortOption =
@@ -123,17 +123,40 @@ export function buildRestaurantFilterSearchParams(
   return params;
 }
 
-/** Map hero / sticky search input to directory filter params. */
-export function filtersFromHeroSearchInput(input: string): Partial<RestaurantFilterState> {
+export type DirectorySearchIntent = {
+  city: string;
+  q: string;
+};
+
+/**
+ * One discovery model everywhere: known city → `city` param; otherwise restaurant name → `q`.
+ * Ambiguous city prefixes require an explicit suggestion pick (hero/navbar Enter).
+ */
+export function resolveDirectorySearchIntent(input: string): DirectorySearchIntent {
   const raw = input.trim();
-  if (!raw) return {};
+  if (!raw) return { city: "", q: "" };
 
   const city = normalizeCityForSearch(raw);
-  if (city) {
-    return { city };
+  if (city) return { city, q: "" };
+
+  const suggestions = filterCitySuggestions(raw);
+  if (suggestions.length === 1) {
+    const only = suggestions[0];
+    const lower = raw.toLowerCase();
+    if (only.toLowerCase() === lower || (raw.length <= 4 && only.toLowerCase().startsWith(lower))) {
+      return { city: only, q: "" };
+    }
   }
 
-  return { q: raw };
+  return { city: "", q: raw };
+}
+
+/** Map hero / sticky search input to directory filter params. */
+export function filtersFromHeroSearchInput(input: string): Partial<RestaurantFilterState> {
+  const intent = resolveDirectorySearchIntent(input);
+  if (intent.city) return { city: intent.city };
+  if (intent.q) return { q: intent.q };
+  return {};
 }
 
 /** Canonical link to `/restaurants` with optional filter query string. */

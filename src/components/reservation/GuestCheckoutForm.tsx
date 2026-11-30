@@ -14,6 +14,9 @@ import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { useAvailability } from "@/components/reservation/AvailabilityChecker";
 import { isSlotSelectable } from "@/lib/reservation/slot-selection";
 import type { ReservationSummary } from "@/components/reservation/NewReservationFlow";
+import { Loader2 } from "lucide-react";
+import { IconCrossfade } from "@/components/motion/IconCrossfade";
+import { PulseSuccess } from "@/components/motion/PulseSuccess";
 
 const phoneRegex = /^\+?1?\s*\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}$/;
 
@@ -41,6 +44,8 @@ export type GuestCheckoutFormProps = {
   onSuccess: (confirmation: { id: string; confirmationCode: string }) => void;
   onBack?: () => void;
   submitLabel?: string;
+  /** Enables drawer submit pulse + loading crossfade when set. */
+  motionVariant?: "drawer" | "default";
 };
 
 export function GuestCheckoutForm({
@@ -52,8 +57,10 @@ export function GuestCheckoutForm({
   onSuccess,
   onBack,
   submitLabel = "Confirm reservation",
+  motionVariant = "default",
 }: GuestCheckoutFormProps) {
   const [submitting, setSubmitting] = React.useState(false);
+  const [bookPulse, setBookPulse] = React.useState(false);
   const [formError, setFormError] = React.useState<string | null>(null);
   const [isLoggedIn, setIsLoggedIn] = React.useState(false);
 
@@ -143,6 +150,7 @@ export function GuestCheckoutForm({
         return;
       }
 
+      if (motionVariant === "drawer") setBookPulse(true);
       onSuccess({
         id: data.reservation.id,
         confirmationCode: data.reservation.confirmationCode,
@@ -308,9 +316,30 @@ export function GuestCheckoutForm({
                 Back
               </Button>
             ) : null}
-            <Button type="submit" disabled={submitting || !isTimeAvailable} className="sm:flex-1">
-              {submitting ? "Booking…" : submitLabel}
-            </Button>
+            <PulseSuccess
+              success={bookPulse}
+              onPulsed={() => setBookPulse(false)}
+              className="sm:flex-1"
+            >
+              <Button
+                type="submit"
+                disabled={submitting || !isTimeAvailable}
+                className="min-h-[var(--motion-touch-min)] w-full sm:flex-1"
+              >
+                {submitting ? (
+                  <span className="inline-flex items-center gap-2">
+                    {motionVariant === "drawer" ? (
+                      <IconCrossfade iconKey="booking">
+                        <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+                      </IconCrossfade>
+                    ) : null}
+                    Booking…
+                  </span>
+                ) : (
+                  submitLabel
+                )}
+              </Button>
+            </PulseSuccess>
           </div>
         </form>
       </Form>

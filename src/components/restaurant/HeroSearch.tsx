@@ -138,7 +138,7 @@ export function HeroSearch({ sectionId, variant = "full" }: HeroSearchProps = {}
   }
 
   function onEnterKey() {
-    if (showSuggestions && suggestions.length > 0) {
+    if (showSuggestions && suggestions.length === 1) {
       const pick = suggestions[0];
       setCity(pick);
       setShowSuggestions(false);

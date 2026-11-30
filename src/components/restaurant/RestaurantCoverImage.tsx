@@ -26,22 +26,6 @@ type RestaurantCoverImageProps = {
   height?: number;
 };
 
-function agentLog(payload: Record<string, unknown>) {
-  const body = JSON.stringify({ sessionId: "c696a7", timestamp: Date.now(), ...payload });
-  // #region agent log
-  fetch("/api/debug/session-log", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body,
-  }).catch(() => {});
-  fetch("http://127.0.0.1:7334/ingest/db39d61a-a551-4eae-93f4-8f741a47f367", {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "X-Debug-Session-Id": "c696a7" },
-    body,
-  }).catch(() => {});
-  // #endregion
-}
-
 function buildCandidateList(src: string, fallbacks: string[] | undefined): string[] {
   const seen = new Set<string>();
   const remote: string[] = [];
@@ -91,17 +75,6 @@ export function RestaurantCoverImage({
     setIndex((current) => (current + 1 < candidates.length ? current + 1 : current));
   }, [candidates.length]);
 
-  React.useEffect(() => {
-    if (!brand || index === 0) return;
-    agentLog({
-      runId: "post-fix-4",
-      hypothesisId: "H4",
-      location: "RestaurantCoverImage.tsx:fallback-brand",
-      message: "showing brand placeholder after remote failures",
-      data: { index, candidateCount: candidates.length, alt: alt.slice(0, 40) },
-    });
-  }, [brand, index, candidates.length, alt]);
-
   // Probe off-DOM: Google 403 often skips img onError/onLoad in the document.
   React.useEffect(() => {
     if (brand || !useNativeImg) return;
@@ -110,45 +83,18 @@ export function RestaurantCoverImage({
     probe.referrerPolicy = "no-referrer";
     const timeoutId = window.setTimeout(() => {
       if (cancelled) return;
-      agentLog({
-        runId: "post-fix-3",
-        hypothesisId: "H15",
-        location: "RestaurantCoverImage.tsx:probe-timeout",
-        message: "off-DOM probe timed out",
-        data: { index, candidateCount: candidates.length, srcTail: currentSrc.slice(-48) },
-      });
       tryNextCandidate();
     }, 10_000);
     probe.onload = () => {
       if (cancelled) return;
       window.clearTimeout(timeoutId);
       const ok = probe.naturalWidth >= 2;
-      agentLog({
-        runId: "post-fix-3",
-        hypothesisId: "H1",
-        location: "RestaurantCoverImage.tsx:probe-onload",
-        message: "off-DOM probe finished",
-        data: {
-          ok,
-          nw: probe.naturalWidth,
-          index,
-          candidateCount: candidates.length,
-          srcTail: currentSrc.slice(-48),
-        },
-      });
       if (!ok) tryNextCandidate();
       else setRemoteValidated(true);
     };
     probe.onerror = () => {
       if (cancelled) return;
       window.clearTimeout(timeoutId);
-      agentLog({
-        runId: "post-fix-3",
-        hypothesisId: "H2",
-        location: "RestaurantCoverImage.tsx:probe-onerror",
-        message: "off-DOM probe error",
-        data: { index, candidateCount: candidates.length, srcTail: currentSrc.slice(-48) },
-      });
       tryNextCandidate();
     };
     probe.src = currentSrc;

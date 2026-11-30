@@ -13,6 +13,7 @@ import {
   buildRestaurantFilterSearchParams,
   DEFAULT_RESTAURANT_FILTERS,
   parseRestaurantFiltersFromSearchParams,
+  resolveDirectorySearchIntent,
   type RestaurantFilterState,
   type RestaurantSortOption,
 } from "@/lib/restaurant-filter-url";
@@ -38,6 +39,8 @@ export type RestaurantFiltersApi = {
   setPrice: (price: number | null) => void;
   setSort: (sort: RestaurantSortOption) => void;
   patchFilters: (patch: Partial<RestaurantFilterState>) => void;
+  /** Apply unified city-or-name search (same rules as hero / navbar). */
+  applyDirectorySearch: (raw: string) => void;
   clearFilters: () => void;
   hasActiveFilters: boolean;
 };
@@ -190,6 +193,17 @@ export function useRestaurantFilters(restaurants: CatalogListItem[]): Restaurant
     [patchFilters],
   );
 
+  const applyDirectorySearch = React.useCallback(
+    (raw: string) => {
+      const intent = resolveDirectorySearchIntent(raw);
+      patchFilters({
+        city: intent.city,
+        q: intent.q,
+      });
+    },
+    [patchFilters],
+  );
+
   const clearFilters = React.useCallback(() => {
     startTransition(() => {
       router.replace(pathname, { scroll: false });
@@ -219,6 +233,7 @@ export function useRestaurantFilters(restaurants: CatalogListItem[]): Restaurant
     setPrice,
     setSort,
     patchFilters,
+    applyDirectorySearch,
     clearFilters,
     hasActiveFilters,
   };

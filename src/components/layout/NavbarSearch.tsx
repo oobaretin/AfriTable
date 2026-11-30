@@ -82,7 +82,7 @@ export function NavbarSearch() {
       navigate(suggestions[activeIndex]);
       return;
     }
-    if (suggestions.length > 0) {
+    if (suggestions.length === 1) {
       navigate(suggestions[0]);
       return;
     }
@@ -138,6 +138,7 @@ export function NavbarSearch() {
             }}
             disabled={isPending}
             placeholder="City or restaurant name"
+            title="Search by metro or restaurant name — same as home"
             className={cn(
               "min-h-[var(--motion-touch-min)] w-full rounded-full border border-input bg-background py-2 pl-10 pr-4 text-sm",
               "placeholder:text-muted-foreground",

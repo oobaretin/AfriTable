@@ -54,6 +54,7 @@ function parseArgs(argv) {
   const dryRun = argv.includes("--dry-run");
   const includeGoogleVenue = argv.includes("--include-google-venue");
   const replaceGoogle = argv.includes("--replace-google");
+  const needsPhotosOnly = argv.includes("--needs-photos");
   const ids = new Set();
   let limit = Infinity;
   let concurrency = 6;
@@ -73,7 +74,29 @@ function parseArgs(argv) {
       i++;
     }
   }
-  return { dryRun, limit, concurrency, maxPhotos, includeGoogleVenue, replaceGoogle, ids };
+  return { dryRun, limit, concurrency, maxPhotos, includeGoogleVenue, replaceGoogle, needsPhotosOnly, ids };
+}
+
+function isStaleGoogleVenuePhoto(url) {
+  const u = String(url || "").trim();
+  return /googleusercontent\.com\/gps-cs-s\/AHRPT/i.test(u) || /googleusercontent\.com\/grass-cs\//i.test(u);
+}
+
+function hasUsableWebsitePhoto(images) {
+  return (images ?? []).some((raw) => {
+    const u = String(raw ?? "").trim();
+    if (!u || u.startsWith(STOCK_PREFIX)) return false;
+    if (STREET_RE.test(u)) return false;
+    if (isStaleGoogleVenuePhoto(u)) return false;
+    return true;
+  });
+}
+
+function backfillPriority(entry) {
+  const imgs = entry.images ?? [];
+  if (!imgs.length) return 0;
+  if (!hasUsableWebsitePhoto(imgs)) return 1;
+  return 2;
 }
 
 function hasGoogleVenuePhoto(images) {
@@ -284,15 +307,21 @@ async function mapPool(items, concurrency, fn) {
 }
 
 async function main() {
-  const { dryRun, limit, concurrency, maxPhotos, includeGoogleVenue, replaceGoogle, ids } =
+  const { dryRun, limit, concurrency, maxPhotos, includeGoogleVenue, replaceGoogle, needsPhotosOnly, ids } =
     parseArgs(process.argv.slice(2));
   const catalog = JSON.parse(fs.readFileSync(catalogPath, "utf8"));
 
-  const candidates = catalog.filter((entry) => {
+  let candidates = catalog.filter((entry) => {
     if (ids.size && !ids.has(entry.id)) return false;
-    if (hasGoogleVenuePhoto(entry.images) && !includeGoogleVenue) return false;
+    if (needsPhotosOnly) {
+      if (hasUsableWebsitePhoto(entry.images)) return false;
+    } else if (hasGoogleVenuePhoto(entry.images) && !includeGoogleVenue) {
+      return false;
+    }
     return Boolean(normalizeWebsite(entry.website));
   });
+
+  candidates.sort((a, b) => backfillPriority(a) - backfillPriority(b));
 
   const batch = candidates.slice(0, Number.isFinite(limit) ? limit : candidates.length);
   const report = {
