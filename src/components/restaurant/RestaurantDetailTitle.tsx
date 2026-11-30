@@ -11,7 +11,11 @@ type RestaurantDetailTitleProps = {
 };
 
 /** Shared `layoutId` with listing card title (Step 4 — principle 2). */
-export function RestaurantDetailTitle({ name, catalogSlug, className = "mb-2" }: RestaurantDetailTitleProps) {
+export function RestaurantDetailTitle({
+  name,
+  catalogSlug,
+  className = "page-title page-title--lg mb-2 text-balance",
+}: RestaurantDetailTitleProps) {
   const reduced = usePrefersReducedMotion();
   const titleLayoutId = !reduced ? restaurantTitleLayoutId(catalogSlug) : undefined;
 

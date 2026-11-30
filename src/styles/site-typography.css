@@ -81,6 +81,16 @@ body:has(.site-typography) {
   line-height: 1.08;
 }
 
+/* Card → detail shared layoutId title (card keeps h3 size; detail uses .page-title--lg) */
+.site-typography .restaurant-title-morph {
+  font-family: var(--display);
+  font-weight: 480;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  font-variation-settings: "SOFT" 15, "WONK" 1;
+  color: var(--landing-ink);
+}
+
 .site-typography .page-lede {
   font-family: var(--sans);
   font-size: var(--fs-body);

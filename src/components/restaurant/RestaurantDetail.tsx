@@ -112,7 +112,7 @@ export function RestaurantDetail({ restaurant }: RestaurantDetailProps) {
           {/* Restaurant Header */}
           <div className="mt-6 flex flex-col gap-3 md:flex-row md:items-start md:justify-between w-full">
             <div className="space-y-2">
-              <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">{name}</h1>
+              <h1 className="page-title page-title--lg text-balance">{name}</h1>
               <div className="flex flex-wrap items-center gap-2">
                 <Badge variant="secondary">{price_range}</Badge>
                 <Badge variant="outline">{cuisine}</Badge>

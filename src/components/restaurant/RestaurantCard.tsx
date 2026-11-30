@@ -276,7 +276,7 @@ export function RestaurantCard({
           <div className="mb-2 flex items-center justify-between">
             <h3 className="truncate">
               {titleLayoutId ? (
-                <motion.span layoutId={titleLayoutId} className="block truncate">
+                <motion.span layoutId={titleLayoutId} className="restaurant-title-morph block truncate">
                   {restaurant.name}
                 </motion.span>
               ) : (
