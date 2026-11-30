@@ -1,0 +1,16 @@
+---
+description: SerpAPI and catalog image hygiene when editing restaurants.json or scrape scripts
+globs: data/restaurants.json,scripts/*serpapi*,scripts/backfill-catalog*,lib/scrape-with-serpapi.ts
+alwaysApply: false
+---
+
+# SerpAPI & catalog images
+
+- Never commit `SERPAPI_KEY` or `.env.local`.
+- Prefer `npm run backfill:images` or `scripts/backfill-catalog-images-serpapi.py` over ad-hoc SerpAPI calls.
+- When adding `images[]`: rank venue photos before Street View; avoid `googleusercontent.com/gps-cs-s/AHRPT` URLs.
+- After JSON image changes: run `npm run validate:images` before suggesting a push.
+- Cover UI uses `RestaurantCoverImage` with fallback chains; avoid cross-route Framer `layoutId` on covers without click-through testing.
+- Generated reports under `data/*-report.json` are often gitignored—not committed catalog source of truth.
+
+For full workflows, use the project skill `serpapi-catalog-images` (`.cursor/skills/serpapi-catalog-images/SKILL.md`).
