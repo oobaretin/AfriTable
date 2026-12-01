@@ -52,6 +52,7 @@
     "generate:copy-enrichments": "python3 scripts/generate-nationwide-copy-enrichments.py",
     "apply:copy-enrichments": "python3 scripts/apply-copy-enrichments.py",
     "sync:images": "python3 scripts/sync-catalog-images-to-supabase.py",
+    "backfill:images:supabase": "python3 scripts/backfill-catalog-images-from-supabase.py",
     "discover:websites": "tsx scripts/discover-restaurant-websites.ts --needs-website",
     "discover:websites:py": "python3 scripts/discover-restaurant-websites.py --only-missing",
     "apply:websites": "python3 scripts/apply-website-discoveries.py",

@@ -6166,7 +6166,11 @@
     "lng": -122.2760113,
     "google_search_url": "https://www.google.com/search?q=9JAGRILLS%2C%20303%20Broadway%2C%20Oakland%2C%20CA%2094607",
     "special_features": "known for Jollof rice, Grilled fish, and Pepper soup; pepper-forward stews and rice plates; suya, jollof, and chop-bar hospitality.",
-    "chef_quote": "Jollof rice is the plate regulars order first—pepper, depth, and the chop-bar spirit of home."
+    "chef_quote": "Jollof rice is the plate regulars order first—pepper, depth, and the chop-bar spirit of home.",
+    "images": [
+      "https://www.9jagrills.com/images/home-hero-1.jpg",
+      "https://www.9jagrills.com/images/home-hero-2.jpg"
+    ]
   },
   {
     "id": "swahili-spot-oakland",
@@ -6232,7 +6236,11 @@
     "lng": -122.2017862,
     "google_search_url": "https://www.google.com/search?q=Ruth's%20Buka%2C%205250%20Foothill%20Blvd%2C%20Oakland%2C%20CA%2094601",
     "special_features": "known for Jollof rice, Stewed meats, and Seasonal specials; African flavors; Authentic Staples; warm diaspora hospitality.",
-    "chef_quote": "Jollof rice defines what we do at Ruth's Buka—traditional flavor, fresh ingredients, and pride in every plate."
+    "chef_quote": "Jollof rice defines what we do at Ruth's Buka—traditional flavor, fresh ingredients, and pride in every plate.",
+    "images": [
+      "https://static.spotapps.co/website_images/ab_websites/590241_website_v1/social.jpg",
+      "https://static.spotapps.co/assets/admin/hybrid_approach/holiday_party/website_neutral.jpg"
+    ]
   },
   {
     "id": "kendejah-restaurant-san-leandro",
@@ -6393,7 +6401,11 @@
     "google_search_url": "https://www.google.com/search?q=Maty's%20Cuisine%2C%2021611%20Grand%20River%20Ave%2C%20Detroit%2C%20MI%2048219",
     "website": "https://matyscuisine.com",
     "special_features": "known for Jollof rice, Grilled fish, and Pepper soup; pepper-forward stews and rice plates; suya, jollof, and chop-bar hospitality.",
-    "chef_quote": "Jollof rice is the plate regulars order first—pepper, depth, and the chop-bar spirit of home."
+    "chef_quote": "Jollof rice is the plate regulars order first—pepper, depth, and the chop-bar spirit of home.",
+    "images": [
+      "https://d2gqo3h0psesgi.cloudfront.net/auto/matys-cuisine-rtlq73dg-food1.jpg",
+      "https://d2gqo3h0psesgi.cloudfront.net/auto/matys-cuisine-xgyp2qnk-food2.jpg"
+    ]
   },
   {
     "id": "house-of-naku-seattle",
@@ -6628,7 +6640,11 @@
     "lng": -84.56969889999999,
     "google_search_url": "https://www.google.com/search?q=FAD%20African%20Fine%20Dining%20Nigerian%20Restaurant%2C%206065%20Mableton%20Pkwy%20SW%2C%20Mableton%2C%20GA%2030126",
     "special_features": "known for Jollof rice, Suya skewers, and Egusi soup; pepper-forward stews and rice plates; suya, jollof, and chop-bar hospitality.",
-    "chef_quote": "Jollof rice is the plate regulars order first—pepper, depth, and the chop-bar spirit of home."
+    "chef_quote": "Jollof rice is the plate regulars order first—pepper, depth, and the chop-bar spirit of home.",
+    "images": [
+      "https://fadfinedining.com/wp-content/uploads/2026/08/16-years.png",
+      "http://fadfinedining.com/wp-content/uploads/2026/10/images.jpg"
+    ]
   },
   {
     "id": "jollof-city-norcross",
@@ -6824,7 +6840,9 @@
     "google_search_url": "https://www.google.com/search?q=nuellakitchen%2C%209810%20Liberty%20Rd%2C%20Randallstown%2C%20MD%2021133",
     "special_features": "known for Jollof rice, Stewed meats, and Seasonal specials; African flavors; Authentic Staples; warm diaspora hospitality.",
     "chef_quote": "Jollof rice defines what we do at nuellakitchen—traditional flavor, fresh ingredients, and pride in every plate.",
-    "images": []
+    "images": [
+      "https://nuellakitchen.com/wp-content/uploads/2024/03/Artboard-1.png"
+    ]
   },
   {
     "id": "jolloff-etcetera-silver-spring",
@@ -6855,7 +6873,11 @@
     "lng": -76.9880452,
     "google_search_url": "https://www.google.com/search?q=Jolloff%20Etcetera%2C%2011237%20New%20Hampshire%20Ave%2C%20Silver%20Spring%2C%20MD%2020904",
     "special_features": "known for Jollof rice, Grilled fish, and Pepper soup; pepper-forward stews and rice plates; suya, jollof, and chop-bar hospitality.",
-    "chef_quote": "Jollof rice is the plate regulars order first—pepper, depth, and the chop-bar spirit of home."
+    "chef_quote": "Jollof rice is the plate regulars order first—pepper, depth, and the chop-bar spirit of home.",
+    "images": [
+      "https://websites.swipeby.ai/cdn-cgi/image/format=auto,quality=75,width=1200/https://swipebystorageaccount.blob.core.windows.net/images/Website/contentImage236_638909989155228658.jpeg",
+      "https://websites.swipeby.ai/cdn-cgi/image/format=auto,quality=75,width=1200/https://swipebystorageaccount.blob.core.windows.net/images/Website/contentBlockImage-0236_638909996684820073.webp"
+    ]
   },
   {
     "id": "d-nd-new-york",
@@ -7421,7 +7443,11 @@
     "lng": -96.7207031,
     "google_search_url": "https://www.google.com/search?q=Kanny's%20Restaurant%20and%20Lounge%2C%209780%20Walnut%20St%20%23138%2C%20Dallas%2C%20TX%2075243",
     "special_features": "known for Jollof rice, Stewed meats, and Seasonal specials; African flavors; Authentic Staples; warm diaspora hospitality.",
-    "chef_quote": "Jollof rice defines what we do at Kanny's Restaurant and Lounge—traditional flavor, fresh ingredients, and pride in every plate."
+    "chef_quote": "Jollof rice defines what we do at Kanny's Restaurant and Lounge—traditional flavor, fresh ingredients, and pride in every plate.",
+    "images": [
+      "https://kannysrestaurant.com/wp-content/uploads/2025/09/kanny-food-truck-13.jpeg",
+      "https://kannysrestaurant.com/wp-content/uploads/2025/09/kanny-food-truck-12.jpeg"
+    ]
   },
   {
     "id": "west-african-way-plano",
@@ -7650,7 +7676,11 @@
     "lng": -118.31324099999999,
     "google_search_url": "https://www.google.com/search?q=Flavors%20from%20Afar%2C%205652%20Hollywood%20Blvd%2C%20Hollywood%2C%20CA%2090028",
     "special_features": "known for Jollof rice, Stewed meats, and Seasonal specials; African flavors; Authentic Staples; warm diaspora hospitality.",
-    "chef_quote": "Jollof rice defines what we do at Flavors from Afar—traditional flavor, fresh ingredients, and pride in every plate."
+    "chef_quote": "Jollof rice defines what we do at Flavors from Afar—traditional flavor, fresh ingredients, and pride in every plate.",
+    "images": [
+      "https://images.squarespace-cdn.com/content/v1/6af22a5cd6963a7bc114a993/f20bfe0c-bf0e-4d05-8c8c-813c03bcb2a8/FFA-Log",
+      "https://images.squarespace-cdn.com/content/v1/6af22a5cd6963a7bc114a993/f20bfe0c-bf0e-4d05-8c8c-813c03bcb2a8/FFA-Log?format=1500w"
+    ]
   },
   {
     "id": "mother-african-cuisine-hawthorne",
@@ -7855,7 +7885,10 @@
     "lng": -117.13955879999999,
     "google_search_url": "https://www.google.com/search?q=Flavors%20of%20East%20Africa%2C%202322%20El%20Cajon%20Blvd%2C%20San%20Diego%2C%20CA%2092104",
     "special_features": "known for Injera platters, Tibs, and Lentil stews; East African flavors; Authentic Staples; warm diaspora hospitality.",
-    "chef_quote": "Injera platters honors the hearth—spice, stew, and the hospitality of our community table."
+    "chef_quote": "Injera platters honors the hearth—spice, stew, and the hospitality of our community table.",
+    "images": [
+      "https://static.wixstatic.com/media/4aeab8_4773ab774d164111b12f797576111d92~mv2.png"
+    ]
   },
   {
     "id": "nigeria-breeze-restaurant-national-city",
@@ -7886,7 +7919,11 @@
     "lng": -117.0963701,
     "google_search_url": "https://www.google.com/search?q=Nigeria%20Breeze%20Restaurant%2C%20925%20E%20Plaza%20Blvd%20Suite%20106%2C%20National%20City%2C%20CA%2091950",
     "special_features": "known for Jollof rice, Stewed meats, and Seasonal specials; African flavors; Authentic Staples; warm diaspora hospitality.",
-    "chef_quote": "Jollof rice defines what we do at Nigeria Breeze Restaurant—traditional flavor, fresh ingredients, and pride in every plate."
+    "chef_quote": "Jollof rice defines what we do at Nigeria Breeze Restaurant—traditional flavor, fresh ingredients, and pride in every plate.",
+    "images": [
+      "https://nigeriabreezerestaurants.com/wp-content/uploads/2025/06/Nigeria-breeze-restaurant-national-city-temecula-california-yoast-featured-image.jpg",
+      "https://nigeriabreezerestaurants.com/wp-content/uploads/2025/12/nigerian-breeze-restaurants-slider1.jpg"
+    ]
   },
   {
     "id": "african-spices-san-diego",
@@ -8021,7 +8058,11 @@
     "google_search_url": "https://www.google.com/search?q=Taste%20Of%20Lagos%2C%2011130%20US-41%2C%20Gibsonton%2C%20FL%2033534",
     "website": "https://tolag.net/",
     "special_features": "known for Jollof rice, Stewed meats, and Seasonal specials; African flavors; Authentic Staples; warm diaspora hospitality.",
-    "chef_quote": "Jollof rice defines what we do at Taste Of Lagos—traditional flavor, fresh ingredients, and pride in every plate."
+    "chef_quote": "Jollof rice defines what we do at Taste Of Lagos—traditional flavor, fresh ingredients, and pride in every plate.",
+    "images": [
+      "https://www.tolag.net/og-image.jpg",
+      "https://www.tolag.net/_next/image?url=%2Fimages%2Ffood%2Fsmall-chops.jpg&w=3840&q=75"
+    ]
   },
   {
     "id": "steaming-pots-west-africa-cuisine-mobile-1-tampa",
@@ -8157,7 +8198,11 @@
     "lng": -77.0376686,
     "google_search_url": "https://www.google.com/search?q=Lagos%20District%20Restaurant%20and%20Lounge%2C%201627%20K%20St%20NW%20Suite%20100%2C%20Washington%2C%20DC%2020006",
     "special_features": "known for Jollof rice, Grilled fish, and Pepper soup; pepper-forward stews and rice plates; suya, jollof, and chop-bar hospitality.",
-    "chef_quote": "Jollof rice is the plate regulars order first—pepper, depth, and the chop-bar spirit of home."
+    "chef_quote": "Jollof rice is the plate regulars order first—pepper, depth, and the chop-bar spirit of home.",
+    "images": [
+      "https://static.wixstatic.com/media/bd9ba8_59ddac724482479790abf6d5b5e0b203~mv2.jpg/v1/fill/w_60,h_90,al_c,q_80,usm_0.66_1.00_0.01,blur_3,enc_avif,quality_auto/bd9ba8_59ddac724482479790abf6d5b5e0b203~mv2.jpg",
+      "https://static.wixstatic.com/media/bd9ba8_b8ec546c3d274384866f0bded658b2d1~mv2.png/v1/fill/w_49,h_61,al_c,q_85,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/Untitled%20design%20(17).png"
+    ]
   },
   {
     "id": "gladwin-kitchen-pflugerville",
@@ -8399,7 +8444,11 @@
     "lng": -81.5186473,
     "google_search_url": "https://www.google.com/search?q=AFRIKA%20Taste%20%26%20Lounge%2C%204483%20Mayfield%20Rd%2C%20South%20Euclid%2C%20OH%2044121",
     "special_features": "known for Jollof rice, Grilled fish, and Pepper soup; pepper-forward stews and rice plates; suya, jollof, and chop-bar hospitality.",
-    "chef_quote": "Jollof rice is the plate regulars order first—pepper, depth, and the chop-bar spirit of home."
+    "chef_quote": "Jollof rice is the plate regulars order first—pepper, depth, and the chop-bar spirit of home.",
+    "images": [
+      "https://afrikatasteandlounge.com/wp-content/uploads/2023/11/Screen-Shot-2023-11-29-at-8.30.01-PM-2048x1540.png",
+      "https://afrikatasteandlounge.com/wp-content/uploads/2023/11/Screen-Shot-2023-11-28-at-7.46.45-PM-480x360.png"
+    ]
   },
   {
     "id": "yumvillage-cleveland-cleveland",
@@ -8734,7 +8783,11 @@
     "lng": -81.56550899999999,
     "google_search_url": "https://www.google.com/search?q=Anatolia%20Cafe%20%7C%20Turkish%2C%202270%20Lee%20Rd%2C%20Cleveland%20Heights%2C%20OH%2044118",
     "special_features": "known for Jollof rice, Stewed meats, and Seasonal specials; African flavors; Authentic Staples; warm diaspora hospitality.",
-    "chef_quote": "Jollof rice defines what we do at Anatolia Cafe | Turkish—traditional flavor, fresh ingredients, and pride in every plate."
+    "chef_quote": "Jollof rice defines what we do at Anatolia Cafe | Turkish—traditional flavor, fresh ingredients, and pride in every plate.",
+    "images": [
+      "https://anatoliacafe.com/wp-content/uploads/2023/02/2-interior-768x504.jpg",
+      "https://anatoliacafe.com/wp-content/uploads/2023/03/celebrate-w-anatolia-1024x1024.jpg"
+    ]
   },
   {
     "id": "bottlehouse-brewery-and-meadery-cleveland-heights",
@@ -8872,7 +8925,11 @@
     "lng": -81.6515163,
     "google_search_url": "https://www.google.com/search?q=FIYAH%20Korean%20BBQ%20%26%20Hot%20Pot%2C%201253%20E%2055th%20St%2C%20Cleveland%2C%20OH%2044103",
     "special_features": "known for Jollof rice, Stewed meats, and Seasonal specials; African flavors; Authentic Staples; warm diaspora hospitality.",
-    "chef_quote": "Jollof rice defines what we do at FIYAH Korean BBQ & Hot Pot—traditional flavor, fresh ingredients, and pride in every plate."
+    "chef_quote": "Jollof rice defines what we do at FIYAH Korean BBQ & Hot Pot—traditional flavor, fresh ingredients, and pride in every plate.",
+    "images": [
+      "https://img1.wsimg.com/isteam/ip/f996e472-31b0-4e91-8d31-7ca84a4c0e8d/86BD2EDE-A89D-4C54-88C2-90CBE7F0EA9E.jpeg",
+      "http://img1.wsimg.com/isteam/ip/f996e472-31b0-4e91-8d31-7ca84a4c0e8d/86BD2EDE-A89D-4C54-88C2-90CBE7F0EA9E.jpeg"
+    ]
   },
   {
     "id": "mesob-cafe-virginia-beach",
@@ -8903,7 +8960,11 @@
     "lng": -76.1684932,
     "google_search_url": "https://www.google.com/search?q=Mesob%20Cafe%2C%20404%20S%20Parliament%20Dr%2C%20Virginia%20Beach%2C%20VA%2023462",
     "special_features": "known for Vegetarian combo, Beef tibs, and Doro wat; communal injera platters; traditional wats and tibs.",
-    "chef_quote": "Vegetarian combo is why people gather here—berbere, butter, and injera made to share from one platter."
+    "chef_quote": "Vegetarian combo is why people gather here—berbere, butter, and injera made to share from one platter.",
+    "images": [
+      "https://static.wixstatic.com/media/db22c4_3011748925ec4b6d922e3c939fd26e5f.jpg/v1/fit/w_2500,h_1330,al_c/db22c4_3011748925ec4b6d922e3c939fd26e5f.jpg",
+      "https://static.wixstatic.com/media/db22c4_4290299366ee4e36a41f3e6e644d0afb.jpg"
+    ]
   },
   {
     "id": "new-heights-grill-cleveland-heights",
@@ -9271,7 +9332,11 @@
     "lng": -82.9490003,
     "google_search_url": "https://www.google.com/search?q=Foodateria%20Kenyan%20%26%20Nigerian%20Kitchen%2C%202492%20Home%20Acre%20Dr%2C%20Columbus%2C%20OH%2043231",
     "special_features": "known for Jollof rice, Suya skewers, and Egusi soup; pepper-forward stews and rice plates; suya, jollof, and chop-bar hospitality.",
-    "chef_quote": "Jollof rice is the plate regulars order first—pepper, depth, and the chop-bar spirit of home."
+    "chef_quote": "Jollof rice is the plate regulars order first—pepper, depth, and the chop-bar spirit of home.",
+    "images": [
+      "https://foodateria.com/wp-content/uploads/2025/05/Untitled-design-20.png",
+      "https://foodateria.com/wp-content/uploads/2025/06/Foodateria-24-x-24-in_1728489847-1-e1749768027957.webp"
+    ]
   },
   {
     "id": "mama-africa-cafe-and-restaurant-denver",
@@ -9442,7 +9507,11 @@
     "lng": -86.2030834,
     "google_search_url": "https://www.google.com/search?q=The%20Jollof%20Buka%2C%202501%20W%20Washington%20St%2C%20Indianapolis%2C%20IN%2046222",
     "special_features": "known for Jollof rice, Suya skewers, and Egusi soup; African flavors; Authentic Staples; warm diaspora hospitality.",
-    "chef_quote": "Jollof rice defines what we do at The Jollof Buka—traditional flavor, fresh ingredients, and pride in every plate."
+    "chef_quote": "Jollof rice defines what we do at The Jollof Buka—traditional flavor, fresh ingredients, and pride in every plate.",
+    "images": [
+      "https://static.hungerrush.com/menufy/width=1920,height=1080,fit=scale-down,format=auto/637586947749371147+474593.png",
+      "https://static.hungerrush.com/menufy/height=300,fit=contain,format=auto/637586949052508688+474596.png"
+    ]
   },
   {
     "id": "nathmary-kitchen-avon",
@@ -9473,7 +9542,11 @@
     "lng": -86.3397403,
     "google_search_url": "https://www.google.com/search?q=NathMary%20Kitchen%2C%20291%20Shiloh%20Crossing%20Dr%2C%20Avon%2C%20IN%2046123",
     "special_features": "known for Jollof rice, Stewed meats, and Seasonal specials; African flavors; Authentic Staples; warm diaspora hospitality.",
-    "chef_quote": "Jollof rice defines what we do at NathMary Kitchen—traditional flavor, fresh ingredients, and pride in every plate."
+    "chef_quote": "Jollof rice defines what we do at NathMary Kitchen—traditional flavor, fresh ingredients, and pride in every plate.",
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0741/6306/0928/files/nathmary_kitchen_Graphic.png?v=1769221319",
+      "https://nathmarykitchen.com/cdn/shop/files/nathmary_kitchen_Graphic_130x.png?v=1769221319"
+    ]
   },
   {
     "id": "mega-suya-bar-grill-indianapolis",
@@ -9538,7 +9611,11 @@
     "lng": -86.24368369999999,
     "google_search_url": "https://www.google.com/search?q=Rumaan%20Somali%20Restaurant%2C%204955%20W%20Washington%20St%20E-5%2C%20Indianapolis%2C%20IN%2046241",
     "special_features": "known for Chicken suqaar, Goat rice platter, and Sambusa; Somali flavors; Authentic Staples; warm diaspora hospitality.",
-    "chef_quote": "Chicken suqaar honors the hearth—spice, stew, and the hospitality of our community table."
+    "chef_quote": "Chicken suqaar honors the hearth—spice, stew, and the hospitality of our community table.",
+    "images": [
+      "https://cdn01.s4shops.com/skytabweb/uploads/d8e2c16e-b669-ef11-bdfd-6045bd780c6c/f0b238d7-0c85-ef11-8473-6045bd780c6c.jpg",
+      "https://cdn01.s4shops.com/skytabweb/uploads/d8e2c16e-b669-ef11-bdfd-6045bd780c6c/550d9f82-0f85-ef11-8473-6045bd780c6c.jpg"
+    ]
   },
   {
     "id": "tasty-african-food-kc-overland-park",
@@ -10985,7 +11062,11 @@
     "website": "https://www.suyaonthespot.com",
     "google_place_id": "ChIJna8my10hQYYRFCvpGtrS6PE",
     "special_features": "known for Beef suya, Chicken suya, and Suya wrap; pepper-forward stews and rice plates; suya, jollof, and chop-bar hospitality.",
-    "chef_quote": "Beef suya is the plate regulars order first—pepper, depth, and the chop-bar spirit of home."
+    "chef_quote": "Beef suya is the plate regulars order first—pepper, depth, and the chop-bar spirit of home.",
+    "images": [
+      "https://www.suyaonthespot.com/wp-content/uploads/2023/06/h3-shape1.png",
+      "https://www.suyaonthespot.com/wp-content/uploads/2023/10/Chiecken-wings.jpg"
+    ]
   },
   {
     "id": "abula-hotpot-houston",
@@ -11049,7 +11130,10 @@
     "google_search_url": "https://www.google.com/search?q=Amala%20Joint%2C%206271%20S%20Texas%206%2C%20Houston%2C%20TX%2077083",
     "google_place_id": "ChIJpWixU07dQIYRzSKqjye5G_o",
     "special_features": "known for Amala with Ewedu & Gbegiri; pepper-forward stews and rice plates; suya, jollof, and chop-bar hospitality.",
-    "chef_quote": "Amala with Ewedu & Gbegiri is the plate regulars order first—pepper, depth, and the chop-bar spirit of home."
+    "chef_quote": "Amala with Ewedu & Gbegiri is the plate regulars order first—pepper, depth, and the chop-bar spirit of home.",
+    "images": [
+      "https://www.amalajoint.com/syt-broken/block-c1a5d0a66810.jpg?v=1792350554555577200"
+    ]
   },
   {
     "id": "kenna-houston",
@@ -11627,7 +11711,11 @@
     "lat": 28.494902399999997,
     "lng": -81.30951089999999,
     "special_features": "known for Call for seasonal specials; pepper-forward stews and rice plates; suya, jollof, and chop-bar hospitality.",
-    "chef_quote": "Call for seasonal specials is the plate regulars order first—pepper, depth, and the chop-bar spirit of home."
+    "chef_quote": "Call for seasonal specials is the plate regulars order first—pepper, depth, and the chop-bar spirit of home.",
+    "images": [
+      "https://blob-storage.com/photos/storefront-photos/f6f30c96-96b2-4264-bf1f-0e18e3033a62.jpeg",
+      "https://photos.tryotter.com/cdn-cgi/image/fit=crop,width=108,height=108,quality=60,format=auto/storefront-photos/98b98bad-8884-4097-8c99-582785fb411f.jpeg"
+    ]
   },
   {
     "id": "nile-ethiopian-orlando",
@@ -11755,8 +11843,7 @@
     "chef_quote": "Call for seasonal specials defines what we do at Trybal African Speakeasy—traditional flavor, fresh ingredients, and pride in every plate.",
     "images": [
       "https://images.squarespace-cdn.com/content/v1/67c9bd9af7485f58466c6dec/21128f19-ebbd-49e4-a3ea-c1498c52b0d3/77FFADA4-F235-4F34-A4E0-82BDEE9E7C1C.PNG",
-      "https://images.squarespace-cdn.com/content/v1/67c9bd9af7485f58466c6dec/21128f19-ebbd-49e4-a3ea-c1498c52b0d3/77FFADA4-F235-4F34-A4E0-82BDEE9E7C1C.PNG?format=1500w",
-      "http://static1.squarespace.com/static/67c9bd9af7485f58466c6dec/t/67ca37003bba57433754ef65/1741305600322/IMG_0155.jpg?format=1500w"
+      "https://images.squarespace-cdn.com/content/v1/67c9bd9af7485f58466c6dec/21128f19-ebbd-49e4-a3ea-c1498c52b0d3/77FFADA4-F235-4F34-A4E0-82BDEE9E7C1C.PNG?format=1500w"
     ]
   },
   {
@@ -13238,8 +13325,7 @@
     "chef_quote": "Call for seasonal specials defines what we do at Craft Kafe—traditional flavor, fresh ingredients, and pride in every plate.",
     "images": [
       "https://images.squarespace-cdn.com/content/v1/57b5d53be6f2e15d055feaf2/1527263477030-BGP9DPK8HXVWDC9QHCOO/Craft_Kafe_Photos_2_15-45.jpg",
-      "https://images.squarespace-cdn.com/content/v1/57b5d53be6f2e15d055feaf2/1487264863247-38MBJFR36SXS5RBZNFV6/Craft_Kafe_Photos_2_15-164.jpg",
-      "http://images.squarespace-cdn.com/content/v1/57b5d53be6f2e15d055feaf2/1487631343968-SZ7G8XD9A472H2VXFQ85/Craft_OldLogo_NewTag.png"
+      "https://images.squarespace-cdn.com/content/v1/57b5d53be6f2e15d055feaf2/1487264863247-38MBJFR36SXS5RBZNFV6/Craft_Kafe_Photos_2_15-164.jpg"
     ]
   },
   {
