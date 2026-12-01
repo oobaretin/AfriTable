@@ -7316,7 +7316,12 @@
     "lng": -88.07889879999999,
     "google_search_url": "https://www.google.com/search?q=Bisi%20Restaurant%20-%20Nigerian%20cuisine%2C%20853%20S%20Roselle%20Rd%2C%20Schaumburg%2C%20IL%2060193",
     "special_features": "known for Jollof rice, Suya skewers, and Egusi soup; pepper-forward stews and rice plates; suya, jollof, and chop-bar hospitality.",
-    "chef_quote": "Jollof rice is the plate regulars order first—pepper, depth, and the chop-bar spirit of home."
+    "chef_quote": "Jollof rice is the plate regulars order first—pepper, depth, and the chop-bar spirit of home.",
+    "images": [
+      "https://www.bisirestaurant.com/assets/images/menu/site-banner-v4.jpg",
+      "https://www.bisirestaurant.com/assets/images/bar-drinks.jpg",
+      "https://www.bisirestaurant.com/assets/images/bar-appetizers.jpg"
+    ]
   },
   {
     "id": "mogadishu-restaurant-chicago",

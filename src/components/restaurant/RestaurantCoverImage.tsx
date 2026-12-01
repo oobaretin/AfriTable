@@ -106,24 +106,14 @@ export function RestaurantCoverImage({
     const imgClass = fill
       ? `absolute inset-0 h-full w-full ${className}`
       : className;
-    const underlayClass = fill
-      ? `absolute inset-0 h-full w-full object-cover ${className}`
-      : `${className} object-cover`;
     return (
-      <div className={fill ? "absolute inset-0" : "relative"}>
-        <img
-          src={RESTAURANT_BRAND_PLACEHOLDER}
-          alt=""
-          aria-hidden
-          className={underlayClass}
-          decoding="async"
-        />
+      <div className={fill ? "absolute inset-0 bg-[#0b0f0d]" : "relative bg-[#0b0f0d]"}>
         <img
           ref={remoteRef}
           key={currentSrc}
           src={currentSrc}
           alt={alt}
-          className={`${imgClass} opacity-100`}
+          className={imgClass}
           loading={priority ? "eager" : loading ?? "lazy"}
           decoding="async"
           referrerPolicy="no-referrer"
