@@ -42,12 +42,14 @@ export function CategoryFilterWrapper() {
       <div className="bg-[#050A18] pb-4 pt-3">
         <div className="mx-auto max-w-6xl px-6">
           <p className="text-center text-sm uppercase tracking-[0.1em] text-white/50 md:text-base">
-            {displayCount > 0 && totalCount > 0 ? (
-              <>Showing {displayCount} of {totalCount} destinations</>
-            ) : (
-              <>{totalCount} destinations across the United States</>
-            )}
+            <span className="text-white/70">{totalCount}</span> destinations across the United States
           </p>
+          {displayCount > 0 && totalCount > displayCount ? (
+            <p className="mt-2 text-center text-xs text-white/45 normal-case tracking-normal">
+              Staff Picks scroll separately · directory shows {displayCount} of {totalCount} below — tap{" "}
+              <span className="text-white/60">Load more</span> for the rest
+            </p>
+          ) : null}
         </div>
       </div>
 

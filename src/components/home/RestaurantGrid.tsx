@@ -20,7 +20,7 @@ type RestaurantGridProps = {
   onCountChange?: (count: number, total: number) => void;
 };
 
-const ITEMS_PER_PAGE = 12;
+const ITEMS_PER_PAGE = 36;
 
 export function RestaurantGrid({ filteredResults, onCountChange }: RestaurantGridProps) {
   const { zipSearchActive, filters, isFilterPending } = useRestaurantFiltersContext();

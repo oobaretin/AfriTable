@@ -13,7 +13,7 @@ import {
   buildRestaurantsDirectoryHref,
   filtersFromCityLabel,
 } from "@/lib/restaurant-filter-url";
-import { getCatalogRestaurantsForCity } from "@/lib/catalog-city-restaurants";
+import { getCatalogRestaurantsForCity, type CityRestaurantCard } from "@/lib/catalog-city-restaurants";
 import { getLivePartnerSlugSet } from "@/lib/restaurant-partner-status";
 import { resolveBookingAction } from "@/lib/booking-action";
 
@@ -74,38 +74,36 @@ export default async function CityPage({
   const cuisine = searchParams?.cuisine?.trim() || undefined;
   const price = searchParams?.price?.trim() || undefined;
 
-  const supabase = createSupabasePublicClient();
   const livePartnerSlugs = await getLivePartnerSlugSet();
 
-  // Use generated column when available; ilike is case-insensitive.
-  let query = supabase
-    .from("restaurants_with_rating")
-    .select("*")
-    .eq("is_active", true)
-    .ilike("display_city", cityLabel);
-
-  if (cuisine) query = query.contains("cuisine_types", [cuisine]);
-  if (price && Number.isFinite(Number(price))) query = query.eq("price_range", Number(price));
-
-  const { data } = await query
-    .order("avg_rating", { ascending: false, nullsFirst: false })
-    .order("created_at", { ascending: false })
-    .limit(48);
-
-  let restaurants = (data ?? []) as any[];
+  // Public directory is sourced from data/restaurants.json (metros include suburbs).
+  let restaurants: CityRestaurantCard[] = getCatalogRestaurantsForCity(citySlug);
+  if (cuisine) {
+    restaurants = restaurants.filter((r) =>
+      (r.cuisine_types ?? []).some((c) => c.toLowerCase() === cuisine.toLowerCase()),
+    );
+  }
+  if (price && Number.isFinite(Number(price))) {
+    restaurants = restaurants.filter((r) => r.price_range === Number(price));
+  }
 
   if (!restaurants.length) {
-    const fromCatalog = getCatalogRestaurantsForCity(citySlug);
-    let filtered = fromCatalog;
-    if (cuisine) {
-      filtered = filtered.filter((r) =>
-        (r.cuisine_types ?? []).some((c) => c.toLowerCase() === cuisine.toLowerCase()),
-      );
-    }
-    if (price && Number.isFinite(Number(price))) {
-      filtered = filtered.filter((r) => r.price_range === Number(price));
-    }
-    restaurants = filtered.slice(0, 48);
+    const supabase = createSupabasePublicClient();
+    let query = supabase
+      .from("restaurants_with_rating")
+      .select("*")
+      .eq("is_active", true)
+      .ilike("display_city", cityLabel);
+
+    if (cuisine) query = query.contains("cuisine_types", [cuisine]);
+    if (price && Number.isFinite(Number(price))) query = query.eq("price_range", Number(price));
+
+    const { data } = await query
+      .order("avg_rating", { ascending: false, nullsFirst: false })
+      .order("created_at", { ascending: false })
+      .limit(48);
+
+    restaurants = (data ?? []) as CityRestaurantCard[];
   }
 
   if (!restaurants.length) notFound();

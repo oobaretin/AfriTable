@@ -29,7 +29,7 @@ export function StaffPicks({ restaurants }: StaffPicksProps) {
           The 2026 Staff Picks
         </h2>
         <p className="text-sm text-white/50 uppercase tracking-wider">
-          Award-Winning Destinations
+          Award-Winning Destinations · {featuredRestaurants.length} featured (full directory below)
         </p>
       </div>
 
