@@ -49,6 +49,10 @@ export function CategoryFilterWrapper() {
               Staff Picks scroll separately · directory shows {displayCount} of {totalCount} below — tap{" "}
               <span className="text-white/60">Load more</span> for the rest
             </p>
+          ) : totalCount > 0 ? (
+            <p className="mt-2 text-center text-xs text-white/45 normal-case tracking-normal">
+              Staff Picks scroll separately · directory shows all {totalCount} matching listings below
+            </p>
           ) : null}
         </div>
       </div>

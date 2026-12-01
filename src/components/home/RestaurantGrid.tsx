@@ -30,8 +30,9 @@ export function RestaurantGrid({ filteredResults, onCountChange }: RestaurantGri
   const resultsPending = isFilterPending || deferredResults !== filteredResults;
 
   React.useEffect(() => {
-    setDisplayCount(ITEMS_PER_PAGE);
-  }, [filteredResults.length, zipSearchActive]);
+    // Zip-radius searches stay paginated; full directory shows every match without extra clicks.
+    setDisplayCount(zipSearchActive ? ITEMS_PER_PAGE : deferredResults.length);
+  }, [filteredResults.length, zipSearchActive, deferredResults.length]);
 
   const transformedRestaurants = React.useMemo(() => {
     return deferredResults.map((item) => ({
