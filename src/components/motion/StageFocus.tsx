@@ -8,13 +8,15 @@ import { freezeVariants, usePrefersReducedMotion } from "@/lib/motion/reduced-mo
 type StageFocusProps = HTMLMotionProps<"div"> & {
   /** Dims non-primary siblings via opacity on the container context (use data-stage-dim on children). */
   dimSiblings?: boolean;
+  /** Directory grids should not wait for scroll — avoids empty dark page above the fold. */
+  reveal?: "inView" | "immediate";
 };
 
 /**
  * Staggered entrance (principle 6). Child items should be `motion` elements with variant `item`
  * or wrapped in `StageFocus.Item`.
  */
-export function StageFocus({ className, children, dimSiblings, ...rest }: StageFocusProps) {
+export function StageFocus({ className, children, dimSiblings, reveal = "inView", ...rest }: StageFocusProps) {
   const reduced = usePrefersReducedMotion();
   const container = freezeVariants(staggerContainer, reduced);
 
@@ -23,8 +25,12 @@ export function StageFocus({ className, children, dimSiblings, ...rest }: StageF
       className={cn(dimSiblings && "group/stage", className)}
       variants={container}
       initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, amount: 0.15 }}
+      {...(reveal === "immediate"
+        ? { animate: "show" as const }
+        : {
+            whileInView: "show" as const,
+            viewport: { once: true, amount: 0.15 },
+          })}
       {...rest}
     >
       {children}

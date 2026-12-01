@@ -20,7 +20,7 @@ type RestaurantGridProps = {
   onCountChange?: (count: number, total: number) => void;
 };
 
-const ITEMS_PER_PAGE = 36;
+const ITEMS_PER_PAGE = 48;
 
 export function RestaurantGrid({ filteredResults, onCountChange }: RestaurantGridProps) {
   const { zipSearchActive, filters, isFilterPending } = useRestaurantFiltersContext();
@@ -30,9 +30,8 @@ export function RestaurantGrid({ filteredResults, onCountChange }: RestaurantGri
   const resultsPending = isFilterPending || deferredResults !== filteredResults;
 
   React.useEffect(() => {
-    // Zip-radius searches stay paginated; full directory shows every match without extra clicks.
-    setDisplayCount(zipSearchActive ? ITEMS_PER_PAGE : deferredResults.length);
-  }, [filteredResults.length, zipSearchActive, deferredResults.length]);
+    setDisplayCount(ITEMS_PER_PAGE);
+  }, [filteredResults.length, zipSearchActive]);
 
   const transformedRestaurants = React.useMemo(() => {
     return deferredResults.map((item) => ({
@@ -85,6 +84,7 @@ export function RestaurantGrid({ filteredResults, onCountChange }: RestaurantGri
       ) : null}
 
       <StageFocus
+        reveal="immediate"
         className={cn(
           "grid flex-1 grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3",
           resultsPending && hasResults && "opacity-40",

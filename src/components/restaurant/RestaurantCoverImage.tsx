@@ -57,13 +57,13 @@ export function RestaurantCoverImage({
   const candidates = React.useMemo(() => buildCandidateList(src, fallbacks), [src, fallbacks]);
   const candidateKey = React.useMemo(() => candidates.join("\\0"), [candidates]);
   const [index, setIndex] = React.useState(0);
-  /** Last photo that successfully decoded — kept visible while probing fallbacks. */
-  const [settledSrc, setSettledSrc] = React.useState<string | null>(null);
+  const [remoteLoaded, setRemoteLoaded] = React.useState(false);
+  const remoteRef = React.useRef<HTMLImageElement>(null);
   const currentSrc = candidates[Math.min(index, candidates.length - 1)] ?? RESTAURANT_BRAND_PLACEHOLDER;
 
   React.useEffect(() => {
     setIndex(0);
-    setSettledSrc(null);
+    setRemoteLoaded(false);
   }, [candidateKey]);
 
   const brand = isAfriTableBrandImage(currentSrc);
@@ -71,56 +71,40 @@ export function RestaurantCoverImage({
   const useNativeImg =
     !brand && (currentSrc.startsWith("http://") || currentSrc.startsWith("https://"));
 
-  const markSettled = React.useCallback((url: string) => {
-    setSettledSrc(url);
-  }, []);
-
   const tryNextCandidate = React.useCallback(() => {
+    setRemoteLoaded(false);
     setIndex((current) => (current + 1 < candidates.length ? current + 1 : current));
   }, [candidates.length]);
 
-  // Probe off-DOM: Google 403 often skips img onError/onLoad in the document.
-  React.useEffect(() => {
-    if (brand || !useNativeImg) return;
-    let cancelled = false;
-    const probe = new window.Image();
-    probe.referrerPolicy = "no-referrer";
-    const timeoutId = window.setTimeout(() => {
-      if (cancelled) return;
-      tryNextCandidate();
-    }, 10_000);
-    probe.onload = () => {
-      if (cancelled) return;
-      window.clearTimeout(timeoutId);
-      const ok = probe.naturalWidth >= 2;
-      if (!ok) tryNextCandidate();
-      else markSettled(currentSrc);
-    };
-    probe.onerror = () => {
-      if (cancelled) return;
-      window.clearTimeout(timeoutId);
-      tryNextCandidate();
-    };
-    probe.src = currentSrc;
-    return () => {
-      cancelled = true;
-      window.clearTimeout(timeoutId);
-      probe.onload = null;
-      probe.onerror = null;
-    };
-  }, [brand, useNativeImg, currentSrc, tryNextCandidate, markSettled, index, candidates.length]);
+  const applyLoadedState = React.useCallback(
+    (img: HTMLImageElement) => {
+      if (img.naturalWidth < 2) {
+        tryNextCandidate();
+        return false;
+      }
+      setRemoteLoaded(true);
+      return true;
+    },
+    [tryNextCandidate],
+  );
+
+  // Cached images may not re-fire onLoad — check complete after paint.
+  React.useLayoutEffect(() => {
+    if (!useNativeImg || brand) return;
+    const img = remoteRef.current;
+    if (img?.complete) applyLoadedState(img);
+  }, [currentSrc, useNativeImg, brand, applyLoadedState]);
 
   const handleRemoteLoad = React.useCallback(
     (e: React.SyntheticEvent<HTMLImageElement>) => {
-      const img = e.currentTarget;
-      if (img.naturalWidth < 2) {
-        tryNextCandidate();
-        return;
-      }
-      markSettled(currentSrc);
+      applyLoadedState(e.currentTarget);
     },
-    [tryNextCandidate, markSettled, currentSrc],
+    [applyLoadedState, currentSrc],
   );
+
+  const handleRemoteError = React.useCallback(() => {
+    tryNextCandidate();
+  }, [tryNextCandidate]);
 
   if (useNativeImg) {
     const imgClass = fill
@@ -138,27 +122,17 @@ export function RestaurantCoverImage({
           className={underlayClass}
           decoding="async"
         />
-        {settledSrc && settledSrc !== currentSrc ? (
-          <img
-            key={`settled-${settledSrc}`}
-            src={settledSrc}
-            alt=""
-            aria-hidden
-            className={`${imgClass} pointer-events-none`}
-            decoding="async"
-            referrerPolicy="no-referrer"
-          />
-        ) : null}
         <img
+          ref={remoteRef}
           key={currentSrc}
           src={currentSrc}
           alt={alt}
-          className={`${imgClass} transition-opacity duration-200 opacity-100`}
+          className={`${imgClass} opacity-100`}
           loading={priority ? "eager" : loading ?? "lazy"}
           decoding="async"
           referrerPolicy="no-referrer"
           onLoad={handleRemoteLoad}
-          onError={tryNextCandidate}
+          onError={handleRemoteError}
           width={fill ? undefined : width ?? 128}
           height={fill ? undefined : height ?? 128}
         />
