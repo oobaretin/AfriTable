@@ -34,6 +34,7 @@ data/quality-audit.json
 data/backfill-images-report.json
 data/backfill-website-images-report.json
 data/validate-images-report.json
+data/backfill-hasdata-batch-patch.json
 data/serpapi-scrape-plan.json
 
 # scraped data (never commit)
@@ -55,6 +56,7 @@ yarn-error.log*
 !.cursor/rules/**
 !.cursor/skills/
 !.cursor/skills/**
+!.cursor/mcp.json
 
 # vercel
 .vercel

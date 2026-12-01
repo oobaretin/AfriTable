@@ -45,6 +45,7 @@
     "validate:images:dry": "node scripts/validate-catalog-images.mjs --dry-run",
     "backfill:images:website": "node scripts/backfill-catalog-images-website.mjs",
     "backfill:images:website:needs": "node scripts/backfill-catalog-images-website.mjs --needs-photos --limit 50",
+    "backfill:images:hasdata": "node scripts/backfill-catalog-images-hasdata.mjs",
     "fix:wrong-place-listings": "python3 scripts/fix-wrong-place-listings.py",
     "scrape:city:py": "python3 scripts/scrape-cities-serpapi.py",
     "cleanup:scrape-batch": "python3 scripts/cleanup-scrape-batch.py",

@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "hasdata": {
+      "url": "https://mcp.hasdata.com/mcp?apis=google_maps,google_serp",
+      "headers": {
+        "x-api-key": "${env:HASDATA_API_KEY}"
+      }
+    }
+  }
+}
