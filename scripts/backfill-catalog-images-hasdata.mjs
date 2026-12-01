@@ -3,8 +3,10 @@
  * Backfill catalog photos via HasData Google Maps Photos API.
  * Targets listings with google_place_id and no workable images.
  *
- *   node scripts/backfill-catalog-images-hasdata.mjs --limit 10 --photos 3
- *   npm run backfill:images:hasdata -- --limit 10
+ *   node scripts/backfill-catalog-images-hasdata.mjs --limit 70 --photos 3 --concurrency 5
+ *   npm run backfill:images:hasdata -- --limit 70 --concurrency 5
+ *
+ * Credit budget: ~1 HasData Google Maps Photos call per listing (70 placeholders ≈ 70 credits).
  *
  * Requires HASDATA_API_KEY in .env.local (or env).
  */
@@ -22,13 +24,16 @@ const LEGACY = "/og-image.svg";
 function parseArgs(argv) {
   let limit = 10;
   let photos = 3;
+  let concurrency = 5;
   let dryRun = false;
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === "--dry-run") dryRun = true;
     if (argv[i] === "--limit" && argv[i + 1]) limit = Math.max(1, parseInt(argv[i + 1], 10) || limit);
     if (argv[i] === "--photos" && argv[i + 1]) photos = Math.min(5, Math.max(1, parseInt(argv[i + 1], 10) || photos));
+    if (argv[i] === "--concurrency" && argv[i + 1])
+      concurrency = Math.min(5, Math.max(1, parseInt(argv[i + 1], 10) || concurrency));
   }
-  return { limit, photos, dryRun };
+  return { limit, photos, concurrency, dryRun };
 }
 
 function hasRealImages(images) {
@@ -76,8 +81,21 @@ async function fetchMapPhotos(placeId, apiKey) {
   return body?.photos ?? [];
 }
 
+async function mapPool(items, concurrency, fn) {
+  const results = new Array(items.length);
+  let next = 0;
+  async function worker() {
+    while (next < items.length) {
+      const index = next++;
+      results[index] = await fn(items[index], index);
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(concurrency, items.length) }, worker));
+  return results;
+}
+
 async function main() {
-  const { limit, photos, dryRun } = parseArgs(process.argv.slice(2));
+  const { limit, photos, concurrency, dryRun } = parseArgs(process.argv.slice(2));
   const apiKey = (process.env.HASDATA_API_KEY || "").trim();
   if (!apiKey) {
     console.error("Missing HASDATA_API_KEY in .env.local");
@@ -93,11 +111,13 @@ async function main() {
   );
   const batch = candidates.slice(0, limit);
 
-  console.log(`HasData photo backfill\n  Eligible: ${candidates.length}\n  This run: ${batch.length}\n  Dry run:  ${dryRun ? "yes" : "no"}\n`);
+  console.log(
+    `HasData photo backfill\n  Eligible: ${candidates.length}\n  This run: ${batch.length}\n  Concurrency: ${concurrency}\n  Est. credits: ~${batch.length}\n  Dry run:  ${dryRun ? "yes" : "no"}\n`,
+  );
 
-  const report = { at: new Date().toISOString(), dryRun, updated: [], skipped: [] };
+  const report = { at: new Date().toISOString(), dryRun, concurrency, updated: [], skipped: [] };
 
-  for (const r of batch) {
+  await mapPool(batch, concurrency, async (r) => {
     const placeId = String(r.google_place_id).trim();
     process.stdout.write(`• ${r.name} (${r.id}) … `);
     try {
@@ -106,17 +126,16 @@ async function main() {
       if (!urls.length) {
         console.log("no usable images");
         report.skipped.push({ id: r.id, reason: "empty" });
-        continue;
+        return;
       }
       if (!dryRun) r.images = urls;
       console.log(`${urls.length} image(s)`);
       report.updated.push({ id: r.id, name: r.name, count: urls.length });
-      await new Promise((r) => setTimeout(r, 400));
     } catch (e) {
       console.log(`failed (${e.message})`);
       report.skipped.push({ id: r.id, reason: String(e.message) });
     }
-  }
+  });
 
   if (!dryRun && report.updated.length) {
     fs.writeFileSync(CATALOG, `${JSON.stringify(catalog, null, 2)}\n`);
