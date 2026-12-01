@@ -1,0 +1,19 @@
+{
+  "updates": [
+    {
+      "id": "amaweles-san-francisco",
+      "images": [
+        "https://amaweles.com/wp-content/uploads/2019/08/Amaweles-South-African-Kitchen-Order-Online.jpg",
+        "https://amaweles.com/wp-content/uploads/2019/02/Delicious-South-African-Cuisine-Amaweles-397x200.jpg",
+        "https://amaweles.com/wp-content/uploads/2019/02/Amaweles-Catering.jpg"
+      ]
+    },
+    {
+      "id": "ponti-ivorian-houston",
+      "images": [
+        "https://streetviewpixels-pa.googleapis.com/v1/thumbnail?cb_client=search.gws-prod.gps&w=600&h=400&dpr=1&pitch=0&thumbfov=100&location=29.737208,-95.601648",
+        "https://streetviewpixels-pa.googleapis.com/v1/thumbnail?cb_client=search.gws-prod.gps&w=600&h=400&dpr=1&pitch=0&thumbfov=100&yaw=90&location=29.737208,-95.601648"
+      ]
+    }
+  ]
+}

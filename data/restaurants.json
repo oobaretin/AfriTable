@@ -704,6 +704,12 @@
     "search_aliases": [
       "Ponti's Ivorian Kitchen",
       "Ponti's Kitchen"
+    ],
+    "lat": 29.737208,
+    "lng": -95.601648,
+    "images": [
+      "https://streetviewpixels-pa.googleapis.com/v1/thumbnail?cb_client=search.gws-prod.gps&w=600&h=400&dpr=1&pitch=0&thumbfov=100&location=29.737208,-95.601648",
+      "https://streetviewpixels-pa.googleapis.com/v1/thumbnail?cb_client=search.gws-prod.gps&w=600&h=400&dpr=1&pitch=0&thumbfov=100&yaw=90&location=29.737208,-95.601648"
     ]
   },
   {
@@ -1232,6 +1238,11 @@
     "search_aliases": [
       "Amawele's",
       "Amawele's South African Kitchen"
+    ],
+    "images": [
+      "https://amaweles.com/wp-content/uploads/2019/08/Amaweles-South-African-Kitchen-Order-Online.jpg",
+      "https://amaweles.com/wp-content/uploads/2019/02/Delicious-South-African-Cuisine-Amaweles-397x200.jpg",
+      "https://amaweles.com/wp-content/uploads/2019/02/Amaweles-Catering.jpg"
     ]
   },
   {
@@ -13585,9 +13596,9 @@
     "special_features": "known for Call for seasonal specials; communal injera platters; vegetarian fasting options and coffee ceremony.",
     "chef_quote": "Call for seasonal specials is why people gather here—berbere, butter, and injera made to share from one platter.",
     "images": [
-      "http://ethiomitmita.com/wp-content/uploads/2018/10/ethiopian-food.jpg",
-      "http://ethiomitmita.com/wp-content/uploads/2020/02/Mitmita-Ethiopian-Dine_in_Menu_Last-Page.jpg",
-      "http://ethiomitmita.com/wp-content/uploads/2020/02/Mitmita-Ethiopian-Dine_in_Menu_Title-Page.jpg"
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RoVUHQK6JsXcBpQ-5gDvn3lXNzKSNiu8UK3A9d8-Q5aJ19fsaraY6UgNR69ErTvaciGRJGJnJsgxfzhz_kV_31etFzgFuNF5iqrMgdJtLjOW0eJuiOUvReph5CSnC22Y1sm_GCGg=s1024-v1",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QpUuuogTjscDzOrdOy-7lMuOPxjDnGXomIoiT9xI6vo3oJTh5Ny1jE3P2DV5U0K6CYQn1P_Htyorjjau3jJt1HYqtxDEvY3RV95YiyVIVcL8PrZODd4owHLdd03Wnq4x3miXId=s1024-v1",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Rpv44gD-oz6o1RfHVSTpBAC_gZcXhfl3MY_oboVYLkNcG9Vm1qZn4DdXfL2ATGfjsBW4OHznKs2HzOBxfqhSNKEgcPCzpQ-pp4aj3Ft30rFGRISG-fdNmBpUVO4f1OX4ZxxhQpLiBN5Y0=s1024-v1"
     ]
   },
   {
