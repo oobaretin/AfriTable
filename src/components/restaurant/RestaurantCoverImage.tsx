@@ -57,13 +57,11 @@ export function RestaurantCoverImage({
   const candidates = React.useMemo(() => buildCandidateList(src, fallbacks), [src, fallbacks]);
   const candidateKey = React.useMemo(() => candidates.join("\\0"), [candidates]);
   const [index, setIndex] = React.useState(0);
-  const [remoteLoaded, setRemoteLoaded] = React.useState(false);
   const remoteRef = React.useRef<HTMLImageElement>(null);
   const currentSrc = candidates[Math.min(index, candidates.length - 1)] ?? RESTAURANT_BRAND_PLACEHOLDER;
 
   React.useEffect(() => {
     setIndex(0);
-    setRemoteLoaded(false);
   }, [candidateKey]);
 
   const brand = isAfriTableBrandImage(currentSrc);
@@ -72,7 +70,6 @@ export function RestaurantCoverImage({
     !brand && (currentSrc.startsWith("http://") || currentSrc.startsWith("https://"));
 
   const tryNextCandidate = React.useCallback(() => {
-    setRemoteLoaded(false);
     setIndex((current) => (current + 1 < candidates.length ? current + 1 : current));
   }, [candidates.length]);
 
@@ -82,7 +79,6 @@ export function RestaurantCoverImage({
         tryNextCandidate();
         return false;
       }
-      setRemoteLoaded(true);
       return true;
     },
     [tryNextCandidate],
@@ -99,7 +95,7 @@ export function RestaurantCoverImage({
     (e: React.SyntheticEvent<HTMLImageElement>) => {
       applyLoadedState(e.currentTarget);
     },
-    [applyLoadedState, currentSrc],
+    [applyLoadedState],
   );
 
   const handleRemoteError = React.useCallback(() => {
