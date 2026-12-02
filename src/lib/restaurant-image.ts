@@ -36,6 +36,18 @@ export function isStaleGoogleVenuePhoto(url: string): boolean {
   return /googleusercontent\.com\/gps-cs-s\/AHRPT/i.test(s) || /googleusercontent\.com\/grass-cs\//i.test(s);
 }
 
+/**
+ * HasData `gps-cs-s/ANWiy…` variants often 403 without Maps cookies (~85% in probes).
+ * Prefer `=s1024-v1` / grass-cs URLs from a fresh Maps Photos fetch.
+ */
+export function isUnreliableGoogleVenuePhoto(url: string): boolean {
+  const s = url.trim();
+  if (!/googleusercontent\.com/i.test(s) || isStreetViewImage(s)) return false;
+  if (isStaleGoogleVenuePhoto(s)) return true;
+  if (/gps-cs-s\/ANWiy/i.test(s) && !/=s1024-v1/i.test(s)) return true;
+  return false;
+}
+
 /** True when the listing has at least one non-stale Google venue, Street View, or site CDN photo. */
 export function hasWorkableCoverImage(images: unknown): boolean {
   for (const raw of normalizeRestaurantImages(images)) {
@@ -45,7 +57,7 @@ export function hasWorkableCoverImage(images: unknown): boolean {
     if (quality === "street_view") return true;
     if (quality !== "venue") continue;
     if (!isGoogleMapsPhoto(url)) return true;
-    if (!isStaleGoogleVenuePhoto(url)) return true;
+    if (!isUnreliableGoogleVenuePhoto(url)) return true;
   }
   return false;
 }
@@ -160,6 +172,7 @@ export function rankRestaurantImages(images: unknown): string[] {
   for (const raw of normalized) {
     const url = String(raw ?? "").trim();
     if (!url || seen.has(url) || !isPlausibleRestaurantImageUrl(url)) continue;
+    if (isUnreliableGoogleVenuePhoto(url)) continue;
     const quality = classifyPhotoUrl(url);
     if (quality === "empty" || quality === "stock" || quality === "placeholder") continue;
     seen.add(url);
@@ -212,7 +225,7 @@ export function resolveRestaurantImageUrl(restaurant: RestaurantImageInput): str
 
   for (const raw of normalizeRestaurantImages(restaurant.images)) {
     const url = normalizeImageUrl(raw);
-    if (url) return url;
+    if (url && !isUnreliableGoogleVenuePhoto(url)) return url;
   }
   return RESTAURANT_BRAND_PLACEHOLDER;
 }
@@ -225,7 +238,7 @@ export function resolveRestaurantGalleryImages(restaurant: RestaurantImageInput)
   const fallback: string[] = [];
   for (const raw of normalizeRestaurantImages(restaurant.images)) {
     const url = normalizeImageUrl(raw);
-    if (url) fallback.push(url);
+    if (url && !isUnreliableGoogleVenuePhoto(url)) fallback.push(url);
   }
   return fallback;
 }

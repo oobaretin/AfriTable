@@ -1,0 +1,329 @@
+{
+  "cardBrokenCount": 141,
+  "anwiyOrStreetOnlyBroken": 135,
+  "streetOnly26_subset": [
+    "ponti-ivorian-houston"
+  ],
+  "cardBroken": [
+    {
+      "id": "chez-michelle",
+      "name": "Chez Michelle Restaurant",
+      "statuses": [
+        403,
+        403
+      ]
+    },
+    {
+      "id": "addis-ababa",
+      "name": "Addis Ababa Ethiopian Restaurant",
+      "statuses": [
+        403,
+        403
+      ]
+    },
+    {
+      "id": "famous-princess",
+      "name": "Famous Princess African Kitchen",
+      "statuses": [
+        403,
+        403
+      ]
+    },
+    {
+      "id": "zanmi-nyc",
+      "name": "DJONDJON",
+      "statuses": [
+        403,
+        403
+      ]
+    },
+    {
+      "id": "dukunoo-miami",
+      "name": "Dukunoo Jamaican Kitchen",
+      "statuses": [
+        403,
+        403
+      ]
+    },
+    {
+      "id": "apt4b-atlanta",
+      "name": "Apt 4B",
+      "statuses": [
+        403,
+        403
+      ]
+    },
+    {
+      "id": "blaqhaus-atlanta",
+      "name": "BlaqHaus ATL",
+      "statuses": [
+        403,
+        403
+      ]
+    },
+    {
+      "id": "callaloo-kitchen",
+      "name": "Callaloo Trinidadian Kitchen",
+      "statuses": [
+        403,
+        403
+      ]
+    },
+    {
+      "id": "miss-lilys-nyc",
+      "name": "Miss Lily's 7A",
+      "statuses": [
+        403,
+        403
+      ]
+    },
+    {
+      "id": "cane-dc",
+      "name": "Cane",
+      "statuses": [
+        403,
+        403
+      ]
+    },
+    {
+      "id": "pearls-nyc",
+      "name": "Pearl's",
+      "statuses": [
+        403,
+        403
+      ]
+    },
+    {
+      "id": "appioo-dc",
+      "name": "Appioo African Bar & Grill",
+      "statuses": [
+        403,
+        403
+      ]
+    },
+    {
+      "id": "teranga-nyc",
+      "name": "Teranga",
+      "statuses": [
+        403,
+        403
+      ]
+    },
+    {
+      "id": "mansa-kunda-md",
+      "name": "Mansa Kunda",
+      "statuses": [
+        403,
+        403
+      ]
+    },
+    {
+      "id": "bukom-cafe-dc",
+      "name": "Bukom Cafe",
+      "statuses": [
+        403,
+        403
+      ]
+    },
+    {
+      "id": "ponti-ivorian-houston",
+      "name": "Ponti's Ivorian Kitchen",
+      "statuses": [
+        400,
+        400
+      ]
+    },
+    {
+      "id": "gold-coast-kitchen-chi",
+      "name": "Gold Coast African Restaurant",
+      "statuses": [
+        403,
+        403
+      ]
+    },
+    {
+      "id": "chopnblok-downtown-houston",
+      "name": "ChòpnBlọk",
+      "statuses": [
+        403,
+        403
+      ]
+    },
+    {
+      "id": "bunna-cafe-nyc",
+      "name": "Bunna Cafe",
+      "statuses": [
+        403,
+        403
+      ]
+    },
+    {
+      "id": "virgils-gullah-kitchen-atlanta",
+      "name": "Virgil's Gullah Kitchen",
+      "statuses": [
+        403,
+        403
+      ]
+    },
+    {
+      "id": "swahili-village-dc",
+      "name": "Swahili Village",
+      "statuses": [
+        403,
+        403
+      ]
+    },
+    {
+      "id": "dc-ethiopic",
+      "name": "Ethiopic",
+      "statuses": [
+        403,
+        403
+      ]
+    },
+    {
+      "id": "desta-atlanta",
+      "name": "Desta",
+      "statuses": [
+        403,
+        403
+      ]
+    },
+    {
+      "id": "atl-busy-bee",
+      "name": "Busy Bee Cafe",
+      "statuses": [
+        403,
+        403
+      ]
+    },
+    {
+      "id": "la-blaqhaus-noho",
+      "name": "BlaqHaus NoHo",
+      "statuses": [
+        403,
+        403
+      ]
+    },
+    {
+      "id": "demera-ethiopian-chicago",
+      "name": "Demera Ethiopian",
+      "statuses": [
+        403,
+        403
+      ]
+    },
+    {
+      "id": "african-small-pot-philadelphia",
+      "name": "African Small Pot",
+      "statuses": [
+        403,
+        403
+      ]
+    },
+    {
+      "id": "gor-e-cuisine-chicago",
+      "name": "Gorée Cuisine",
+      "statuses": [
+        403,
+        403
+      ]
+    },
+    {
+      "id": "kilimandjaro-philadelphia",
+      "name": "Kilimandjaro",
+      "statuses": [
+        403,
+        403
+      ]
+    },
+    {
+      "id": "iyanze-chicago",
+      "name": "Iyanze",
+      "statuses": [
+        403,
+        403
+      ]
+    },
+    {
+      "id": "chi-yassa",
+      "name": "Yassa African Restaurant",
+      "statuses": [
+        403,
+        403
+      ]
+    },
+    {
+      "id": "quality-taste-philadelphia",
+      "name": "Quality Taste",
+      "statuses": [
+        403,
+        403
+      ]
+    },
+    {
+      "id": "communion-r-b-seattle",
+      "name": "Communion R&B",
+      "statuses": [
+        403,
+        403
+      ]
+    },
+    {
+      "id": "sea-meskel",
+      "name": "Meskel Ethiopian",
+      "statuses": [
+        403,
+        403
+      ]
+    },
+    {
+      "id": "cesaria-boston",
+      "name": "Cesaria",
+      "statuses": [
+        403,
+        403
+      ]
+    },
+    {
+      "id": "cafe-selam-seattle",
+      "name": "Cafe Selam",
+      "statuses": [
+        403,
+        403
+      ]
+    },
+    {
+      "id": "suya-joint-boston",
+      "name": "Suya Joint",
+      "statuses": [
+        403,
+        403
+      ]
+    },
+    {
+      "id": "jebena-cafe-seattle",
+      "name": "Jebena Cafe",
+      "statuses": [
+        403,
+        403
+      ]
+    },
+    {
+      "id": "cool-runnings-jamaican-grill-houston",
+      "name": "Cool Runnings Jamaican Grill",
+      "statuses": [
+        403,
+        403
+      ]
+    },
+    {
+      "id": "nola-dooky-chase",
+      "name": "Dooky Chase's",
+      "statuses": [
+        403,
+        403
+      ]
+    }
+  ]
+}

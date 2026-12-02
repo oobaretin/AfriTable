@@ -36,12 +36,18 @@ function parseArgs(argv) {
   return { limit, photos, concurrency, dryRun };
 }
 
+function isUnreliableGooglePhoto(url) {
+  const u = String(url ?? "").trim();
+  return /googleusercontent\.com\/gps-cs-s\/ANWiy/i.test(u) && !/=s1024-v1/i.test(u);
+}
+
 function hasRealImages(images) {
   if (!Array.isArray(images) || !images.length) return false;
   return images.some((u) => {
     const url = String(u ?? "").trim();
     if (!url || url === BRAND || url === LEGACY) return false;
     if (url.includes("unsplash.com")) return false;
+    if (isUnreliableGooglePhoto(url)) return false;
     return true;
   });
 }
@@ -55,17 +61,27 @@ function normalizeUrl(raw) {
   return url;
 }
 
+function photoScore(url) {
+  if (/grass-cs\//i.test(url)) return 0;
+  if (/=s1024-v1/i.test(url)) return 1;
+  if (/gps-cs-s\/ANWiy/i.test(url)) return 9;
+  return 3;
+}
+
 function pickPhotoUrls(photos, maxPhotos) {
-  const out = [];
+  const ranked = [];
   const seen = new Set();
   for (const p of photos ?? []) {
     const url = normalizeUrl(p.image || p.thumbnail);
     if (!url || seen.has(url)) continue;
     seen.add(url);
-    out.push(url);
-    if (out.length >= maxPhotos) break;
+    ranked.push({ url, score: photoScore(url) });
   }
-  return out;
+  ranked.sort((a, b) => a.score - b.score);
+  return ranked
+    .filter((x) => x.score < 9)
+    .slice(0, maxPhotos)
+    .map((x) => x.url);
 }
 
 async function fetchMapPhotos(placeId, apiKey) {

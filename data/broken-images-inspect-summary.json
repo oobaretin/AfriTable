@@ -1,0 +1,395 @@
+{
+  "brokenListingCount": 143,
+  "street404UniqueListings": 0,
+  "google403ProbeCount": 264,
+  "deadOtherCount": 9,
+  "brokenSample": [
+    {
+      "id": "chez-michelle",
+      "name": "Chez Michelle Restaurant",
+      "reason": "all_probed_failed",
+      "results": [
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TbhWx1rYh0KkuQ8S3ZcQnBC43rdBFCL",
+          "status": 403,
+          "ok": false
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QVmLfa9vuz7uJ0txaJDz9T7QECb9DvB",
+          "status": 403,
+          "ok": false
+        }
+      ]
+    },
+    {
+      "id": "addis-ababa",
+      "name": "Addis Ababa Ethiopian Restaurant",
+      "reason": "all_probed_failed",
+      "results": [
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RldpHqGsBU6iU5TkjO8Os5MecvsmVla",
+          "status": 403,
+          "ok": false
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QHhWZEW1lK4t2QwILlMlg7EBkd7jO86",
+          "status": 403,
+          "ok": false
+        }
+      ]
+    },
+    {
+      "id": "famous-princess",
+      "name": "Famous Princess African Kitchen",
+      "reason": "all_probed_failed",
+      "results": [
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q45hcEw9D_pU6njN2v0afu3TI2dz7iy",
+          "status": 403,
+          "ok": false
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Rd01inla9A3wHhp4yP_8qm4z8tb-Imp",
+          "status": 403,
+          "ok": false
+        }
+      ]
+    },
+    {
+      "id": "zanmi-nyc",
+      "name": "DJONDJON",
+      "reason": "all_probed_failed",
+      "results": [
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TOeMagchkJH7dIDFgq4qza5rBJjQWlu",
+          "status": 403,
+          "ok": false
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9ROlCqihrgexpf3ig9fvwKzVoXz3nBmG",
+          "status": 403,
+          "ok": false
+        }
+      ]
+    },
+    {
+      "id": "dukunoo-miami",
+      "name": "Dukunoo Jamaican Kitchen",
+      "reason": "all_probed_failed",
+      "results": [
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S5sQLuNCzdvqejD7E9vWfcNPPjsb6Rv",
+          "status": 403,
+          "ok": false
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SaQVBStW84UBgoAi4CQjxzetPaLEJPP",
+          "status": 403,
+          "ok": false
+        }
+      ]
+    },
+    {
+      "id": "apt4b-atlanta",
+      "name": "Apt 4B",
+      "reason": "all_probed_failed",
+      "results": [
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QnzbaERZwre_qVZEWWATkvpXdK5PRMY",
+          "status": 403,
+          "ok": false
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SXIPRCZAzHsiiHD1nnLeb9JyR52ShX_",
+          "status": 403,
+          "ok": false
+        }
+      ]
+    },
+    {
+      "id": "blaqhaus-atlanta",
+      "name": "BlaqHaus ATL",
+      "reason": "all_probed_failed",
+      "results": [
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Qb32J32jjIosAvI1MebJH66ZVgoAsvj",
+          "status": 403,
+          "ok": false
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S1Qu60M9cTN_GTz4FY-BiGTqCJ28aTI",
+          "status": 403,
+          "ok": false
+        }
+      ]
+    },
+    {
+      "id": "callaloo-kitchen",
+      "name": "Callaloo Trinidadian Kitchen",
+      "reason": "all_probed_failed",
+      "results": [
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TsBRyzNe715chFWEfyb-fezH0wCaDHP",
+          "status": 403,
+          "ok": false
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Qc07_YUZpFNwr_5QB9sOkM3g3Tev9YM",
+          "status": 403,
+          "ok": false
+        }
+      ]
+    },
+    {
+      "id": "miss-lilys-nyc",
+      "name": "Miss Lily's 7A",
+      "reason": "all_probed_failed",
+      "results": [
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Sz1XrSNPCytUk0bUAvdVaO9tINmyVsA",
+          "status": 403,
+          "ok": false
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SkIRGZ6x6kHOqtrbJzz-_TsMLScZGE0",
+          "status": 403,
+          "ok": false
+        }
+      ]
+    },
+    {
+      "id": "cane-dc",
+      "name": "Cane",
+      "reason": "all_probed_failed",
+      "results": [
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Tw_qYwX6W2V-vDi7zd8k27lYhLKNzzP",
+          "status": 403,
+          "ok": false
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TVLIsc3wMlyEMH2HFzOPhAW1dMmaDTN",
+          "status": 403,
+          "ok": false
+        }
+      ]
+    },
+    {
+      "id": "pearls-nyc",
+      "name": "Pearl's",
+      "reason": "all_probed_failed",
+      "results": [
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TKG0RwK7s0jVS3AehNP7JD3ltdGW5uO",
+          "status": 403,
+          "ok": false
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9STYmXYc_cg5nFG0U4zUqoDlYT7c9eN0",
+          "status": 403,
+          "ok": false
+        }
+      ]
+    },
+    {
+      "id": "appioo-dc",
+      "name": "Appioo African Bar & Grill",
+      "reason": "all_probed_failed",
+      "results": [
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QMjTomJTwxJDuIlX_WEGhBh5BD9rIC9",
+          "status": 403,
+          "ok": false
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QNWamB13Yd4bCeP8hu8mQpN4BWz0PXu",
+          "status": 403,
+          "ok": false
+        }
+      ]
+    },
+    {
+      "id": "teranga-nyc",
+      "name": "Teranga",
+      "reason": "all_probed_failed",
+      "results": [
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Sz5mpn0V14HYFyY1xblt4EQTZMVCC1U",
+          "status": 403,
+          "ok": false
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QFLk3bndSPekooavLOiUasNOqZzSmTP",
+          "status": 403,
+          "ok": false
+        }
+      ]
+    },
+    {
+      "id": "mansa-kunda-md",
+      "name": "Mansa Kunda",
+      "reason": "all_probed_failed",
+      "results": [
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SoG5RL23ny9K2phCVfXkFA8qfSjvT5m",
+          "status": 403,
+          "ok": false
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SUrBZmszCi5LmX5rBQewlxxYsw_6QIG",
+          "status": 403,
+          "ok": false
+        }
+      ]
+    },
+    {
+      "id": "bukom-cafe-dc",
+      "name": "Bukom Cafe",
+      "reason": "all_probed_failed",
+      "results": [
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TPawAG_imUhNB8DYfc2AvfK1MBUD-vJ",
+          "status": 403,
+          "ok": false
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SY4k3ZofE-wkYKiEZFaMjW2iyyuodt4",
+          "status": 403,
+          "ok": false
+        }
+      ]
+    },
+    {
+      "id": "ponti-ivorian-houston",
+      "name": "Ponti's Ivorian Kitchen",
+      "reason": "all_probed_failed",
+      "results": [
+        {
+          "url": "https://streetviewpixels-pa.googleapis.com/v1/thumbnail?cb_client=search.gws-pro",
+          "status": 400,
+          "ok": false
+        },
+        {
+          "url": "https://streetviewpixels-pa.googleapis.com/v1/thumbnail?cb_client=search.gws-pro",
+          "status": 400,
+          "ok": false
+        }
+      ]
+    },
+    {
+      "id": "gold-coast-kitchen-chi",
+      "name": "Gold Coast African Restaurant",
+      "reason": "all_probed_failed",
+      "results": [
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TMy4Hdc-sc7S0AoldIc5mCDep6NaYTA",
+          "status": 403,
+          "ok": false
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S6ge4ymXELxtqYWspjXeGvbjHKnNuPF",
+          "status": 403,
+          "ok": false
+        }
+      ]
+    },
+    {
+      "id": "chopnblok-downtown-houston",
+      "name": "ChòpnBlọk",
+      "reason": "all_probed_failed",
+      "results": [
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QM3Yq20kA5pUfmUR91PEO0rrZBkDa05",
+          "status": 403,
+          "ok": false
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SJDnWn_cWWtl8q2uEJPcqi4A4jDOK8S",
+          "status": 403,
+          "ok": false
+        }
+      ]
+    },
+    {
+      "id": "bunna-cafe-nyc",
+      "name": "Bunna Cafe",
+      "reason": "all_probed_failed",
+      "results": [
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q9MI49VFdcd82eGd0vF1SEXjM3jaggm",
+          "status": 403,
+          "ok": false
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TU1-7N13P26C6TiRATFVoDv16PRcHB0",
+          "status": 403,
+          "ok": false
+        }
+      ]
+    },
+    {
+      "id": "virgils-gullah-kitchen-atlanta",
+      "name": "Virgil's Gullah Kitchen",
+      "reason": "all_probed_failed",
+      "results": [
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Saa0aNmHF4-WSF6J3Skysy37UeHjXZ1",
+          "status": 403,
+          "ok": false
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T6rWINkeSFR179gkJUGVZVsgYalDKyB",
+          "status": 403,
+          "ok": false
+        }
+      ]
+    }
+  ],
+  "deadOtherSample": [
+    {
+      "id": "amaweles-san-francisco",
+      "url": "https://amaweles.com/wp-content/uploads/2019/08/Amaweles-South-African-Kitchen-Order-Online.jpg",
+      "status": "error"
+    },
+    {
+      "id": "amaweles-san-francisco",
+      "url": "https://amaweles.com/wp-content/uploads/2019/02/Delicious-South-African-Cuisine-Amaweles-397x200.jpg",
+      "status": "error"
+    },
+    {
+      "id": "amaweles-san-francisco",
+      "url": "https://amaweles.com/wp-content/uploads/2019/02/Amaweles-Catering.jpg",
+      "status": "error"
+    },
+    {
+      "id": "nigerian-cuisine-by-mj-las-vegas",
+      "url": "https://www.nigeriancuisinenv.com/_next/image?url=https%3A%2F%2Fik.imagekit.io%2Fawwybhhmo%2Fsatelli",
+      "status": 429
+    },
+    {
+      "id": "nigerian-cuisine-by-mj-las-vegas",
+      "url": "https://www.nigeriancuisinenv.com/e7irktik/opengraph-image-959cal/og-image?7556391829faec18",
+      "status": 429
+    },
+    {
+      "id": "nigerian-cuisine-by-mj-las-vegas",
+      "url": "https://www.nigeriancuisinenv.com/_next/image?url=https%3A%2F%2Fik.imagekit.io%2Fawwybhhmo%2Fsatelli",
+      "status": 429
+    },
+    {
+      "id": "glam-divine-treats-houston",
+      "url": "https://www.glamdivinetreatssoulnafricancuisine.com/_next/image?url=https%3A%2F%2Fik.imagekit.io%2Fa",
+      "status": 429
+    },
+    {
+      "id": "glam-divine-treats-houston",
+      "url": "https://www.glamdivinetreatssoulnafricancuisine.com/dr18xihz/opengraph-image-959cal/og-image?7556391",
+      "status": 429
+    },
+    {
+      "id": "glam-divine-treats-houston",
+      "url": "https://www.glamdivinetreatssoulnafricancuisine.com/_next/image?url=https%3A%2F%2Fik.imagekit.io%2Fa",
+      "status": 429
+    }
+  ]
+}

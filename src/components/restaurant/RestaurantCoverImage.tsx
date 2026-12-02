@@ -6,6 +6,7 @@ import {
   isAfriTableBrandImage,
   isPlausibleRestaurantImageUrl,
   isStaleGoogleVenuePhoto,
+  isUnreliableGoogleVenuePhoto,
   RESTAURANT_BRAND_PLACEHOLDER,
 } from "@/lib/restaurant-image";
 
@@ -34,6 +35,7 @@ function buildCandidateList(src: string, fallbacks: string[] | undefined): strin
     const url = String(raw ?? "").trim();
     if (!url || seen.has(url)) continue;
     if (!isPlausibleRestaurantImageUrl(url)) continue;
+    if (isUnreliableGoogleVenuePhoto(url)) continue;
     seen.add(url);
     if (isStaleGoogleVenuePhoto(url)) stale.push(url);
     else remote.push(url);

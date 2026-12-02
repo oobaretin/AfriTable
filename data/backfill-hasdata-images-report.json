@@ -1,13 +1,305 @@
 {
-  "at": "2026-12-01T23:40:28.424Z",
+  "at": "2026-12-02T00:06:45.104Z",
   "dryRun": false,
   "concurrency": 5,
   "updated": [
     {
-      "id": "mitmita-ethiopian-restaurant-tampa",
-      "name": "Mitmita Ethiopian restaurant",
+      "id": "madina-restaurant-nashville",
+      "name": "Madina restaurant",
+      "count": 3
+    },
+    {
+      "id": "black-star-grill-portland",
+      "name": "Black Star Grill",
+      "count": 3
+    },
+    {
+      "id": "molyd-african-cuisine-murfreesboro",
+      "name": "Molyd African Cuisine",
+      "count": 3
+    },
+    {
+      "id": "street-injera-authentic-east-african-cuisine-nashville",
+      "name": "Street Injera Authentic East African Cuisine",
+      "count": 3
+    },
+    {
+      "id": "paradiz-african-restaurant-madison",
+      "name": "Paradiz African restaurant",
+      "count": 3
+    },
+    {
+      "id": "peekay-restaurant-burlington",
+      "name": "Peekay Restaurant",
+      "count": 3
+    },
+    {
+      "id": "divine-time-nigerian-cusinie-upper-darby-township",
+      "name": "Divine Time Nigerian Cusinie",
+      "count": 3
+    },
+    {
+      "id": "kokomma-nigerian-african-cuisine-lynn",
+      "name": "Kokomma Nigerian African Cuisine",
+      "count": 3
+    },
+    {
+      "id": "nicos-lounge-restaurant-and-bar-nashville",
+      "name": "Nico's Lounge Restaurant and Bar",
+      "count": 3
+    },
+    {
+      "id": "obosa-restaurant-roslindale",
+      "name": "Obosa Restaurant",
+      "count": 3
+    },
+    {
+      "id": "pelloma-nigerian-cuisine-mattapan",
+      "name": "Pelloma Nigerian Cuisine",
+      "count": 3
+    },
+    {
+      "id": "rafiki-restaurant-and-lounge-kent",
+      "name": "Rafiki Restaurant and Lounge",
+      "count": 3
+    },
+    {
+      "id": "gold-coast-kitchen-seattle",
+      "name": "Gold Coast Kitchen",
+      "count": 3
+    },
+    {
+      "id": "pdj-pass-d-jollof-nigerian-restaurant-seattle",
+      "name": "PDJ (Pass D Jollof) Nigerian Restaurant",
+      "count": 3
+    },
+    {
+      "id": "lagos-tsq-new-york",
+      "name": "Lagos TSQ",
+      "count": 3
+    },
+    {
+      "id": "teranga-midtown-153-e-53rd-st",
+      "name": "Teranga Midtown",
+      "count": 3
+    },
+    {
+      "id": "adji-jollof-rice-kitchen-camden",
+      "name": "Adji jollof rice kitchen",
+      "count": 3
+    },
+    {
+      "id": "oga-suya-clt-charlotte",
+      "name": "Oga Suya CLT",
+      "count": 3
+    },
+    {
+      "id": "serengeti-kitchen-charlotte",
+      "name": "Serengeti Kitchen",
+      "count": 3
+    },
+    {
+      "id": "samoha-african-cuisine-charlotte",
+      "name": "Samoha African Cuisine",
+      "count": 3
+    },
+    {
+      "id": "hunan-cafe-houston",
+      "name": "Hunan Cafe",
+      "count": 3
+    },
+    {
+      "id": "mogadishu-restaurant-chicago",
+      "name": "Mogadishu Restaurant",
+      "count": 3
+    },
+    {
+      "id": "aria-nigerian-suya-kitchen-pearland-pearland",
+      "name": "Aria Nigerian Suya Kitchen - Pearland",
+      "count": 3
+    },
+    {
+      "id": "mother-african-cuisine-hawthorne",
+      "name": "Mother African Cuisine",
+      "count": 3
+    },
+    {
+      "id": "savor-wynwood-miami",
+      "name": "Savor Wynwood",
+      "count": 3
+    },
+    {
+      "id": "moji-african-restaurant-north-miami",
+      "name": "Moji African Restaurant",
+      "count": 3
+    },
+    {
+      "id": "zoewees-charlotte",
+      "name": "Zoewee's",
+      "count": 3
+    },
+    {
+      "id": "african-spices-san-diego",
+      "name": "African Spices",
+      "count": 3
+    },
+    {
+      "id": "obalende-suya-chicago",
+      "name": "Obalende Suya",
+      "count": 3
+    },
+    {
+      "id": "steaming-pots-west-africa-cuisine-tampa",
+      "name": "Steaming Pots West Africa Cuisine",
+      "count": 3
+    },
+    {
+      "id": "steaming-pots-west-africa-cuisine-mobile-1-tampa",
+      "name": "Steaming Pots West Africa Cuisine Mobile 1",
+      "count": 3
+    },
+    {
+      "id": "suyaverse-grillhouse-austin",
+      "name": "SuyaVerse Grillhouse",
+      "count": 3
+    },
+    {
+      "id": "tailat-kitchen-nigerian-cuisine-austin",
+      "name": "Tailat Kitchen",
+      "count": 3
+    },
+    {
+      "id": "hajaras-kitchen-woodbridge",
+      "name": "Hajara's Kitchen",
+      "count": 3
+    },
+    {
+      "id": "hedzole-washington",
+      "name": "Hedzole",
+      "count": 3
+    },
+    {
+      "id": "sandra-aduke-s-kitchen-cleveland",
+      "name": "Sandra Aduke’s Kitchen",
+      "count": 3
+    },
+    {
+      "id": "habesha-ethiopian-and-eritrean-restaurant-cleveland",
+      "name": "Habesha Ethiopian and Eritrean Restaurant",
+      "count": 3
+    },
+    {
+      "id": "choukouya-resto-bar-cleveland",
+      "name": "Choukouya Resto-Bar",
+      "count": 3
+    },
+    {
+      "id": "taste-of-jamaica-cleveland",
+      "name": "Taste of Jamaica",
+      "count": 3
+    },
+    {
+      "id": "momos-kebab-moroccan-cleveland-heights",
+      "name": "MoMo's Kebab | Moroccan",
+      "count": 3
+    },
+    {
+      "id": "toyintudun-nigerian-cuisine-akron",
+      "name": "ToyinTudun Nigerian Cuisine",
+      "count": 3
+    },
+    {
+      "id": "the-root-cafe-lakewood",
+      "name": "the root cafe",
+      "count": 3
+    },
+    {
+      "id": "island-style-east-cleveland",
+      "name": "Island Style",
+      "count": 3
+    },
+    {
+      "id": "pats-delicious-nigeria-restaurant-columbus",
+      "name": "Pat's Delicious Nigeria Restaurant",
+      "count": 3
+    },
+    {
+      "id": "bottlehouse-brewery-and-meadery-cleveland-heights",
+      "name": "BottleHouse Brewery And Meadery",
+      "count": 3
+    },
+    {
+      "id": "the-sweet-fix-bakery-cleveland-heights",
+      "name": "The Sweet Fix Bakery",
+      "count": 3
+    },
+    {
+      "id": "new-heights-grill-cleveland-heights",
+      "name": "New Heights Grill",
+      "count": 3
+    },
+    {
+      "id": "honest-restaurant-cleveland-parma-heights",
+      "name": "Honest Restaurant Cleveland",
+      "count": 3
+    },
+    {
+      "id": "cafe-tandoor-cleveland",
+      "name": "Cafe Tandoor",
+      "count": 3
+    },
+    {
+      "id": "deweys-pizza-cleveland-heights-cleveland-heights",
+      "name": "Dewey's Pizza - Cleveland Heights",
+      "count": 3
+    },
+    {
+      "id": "accra-express-restaurant-new-york",
+      "name": "Accra Express Restaurant",
+      "count": 3
+    },
+    {
+      "id": "mama-africa-cafe-and-restaurant-denver",
+      "name": "Mama Africa Cafe and Restaurant",
+      "count": 3
+    },
+    {
+      "id": "tata-nono-kitchen-aurora",
+      "name": "Tata & Nono Kitchen",
+      "count": 3
+    },
+    {
+      "id": "african-grill-and-bar-lakewood-colorado-lakewood",
+      "name": "African Grill and Bar - Lakewood Colorado",
+      "count": 3
+    },
+    {
+      "id": "akwaba-restaurant-aurora",
+      "name": "Akwaba Restaurant",
+      "count": 3
+    },
+    {
+      "id": "mega-suya-bar-grill-indianapolis",
+      "name": "Mega Suya Bar & Grill",
       "count": 3
     }
   ],
-  "skipped": []
+  "skipped": [
+    {
+      "id": "angies-international-kitchen-kansas-city",
+      "reason": "HTTP 403: {\"status\":\"error\",\"code\":\"not_enough_credits\",\"message\":\"Insufficient credits. Your current plan has run out of credits. Please renew your plan to continue using the API.\"}"
+    },
+    {
+      "id": "teetasty-foods-african-restaurant-and-bar-kansas-city",
+      "reason": "HTTP 403: {\"status\":\"error\",\"code\":\"not_enough_credits\",\"message\":\"Insufficient credits. Your current plan has run out of credits. Please renew your plan to continue using the API.\"}"
+    },
+    {
+      "id": "african-dream-cuisine-independence-independence",
+      "reason": "HTTP 403: {\"status\":\"error\",\"code\":\"not_enough_credits\",\"message\":\"Insufficient credits. Your current plan has run out of credits. Please renew your plan to continue using the API.\"}"
+    },
+    {
+      "id": "my-village-grill-restaurant-kansas-city",
+      "reason": "HTTP 403: {\"status\":\"error\",\"code\":\"not_enough_credits\",\"message\":\"Insufficient credits. Your current plan has run out of credits. Please renew your plan to continue using the API.\"}"
+    }
+  ]
 }
